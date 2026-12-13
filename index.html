@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1ea">
+  <title>Raspiv Parfum 74 — Оригинальный парфюм на распив в Челябинске</title>
+  <meta name="description" content="Оригинальная нишевая и люксовая парфюмерия на распив от 3 мл в Челябинске. Работаем с 2018 года, более 146 ароматов в наличии, оплата Долями от 2 000 ₽. Пр. Ленина, 19.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raspiv Parfum 74 — Нишевый парфюм на распив в Челябинске">
+  <meta property="og:description" content="Оригинальные ароматы от 3 мл, набор ТОПЫ из 5 хитов, шоурум на пр. Ленина, 19 и оплата Долями от 2 000 ₽.">
+  <meta property="og:image" content="./assets/editorial/hero_campaign.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e1b18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f1ea' font-family='Georgia,serif' font-size='26' letter-spacing='1'%3ER74%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero">Raspiv Parfum 74</a>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#catalog">Каталог</a>
+        <a href="#volumes">Форматы мл</a>
+        <a href="#discovery-set">Набор ТОПЫ</a>
+        <a href="#showroom">Шоурум</a>
+      </nav>
+
+      <div class="header-right">
+        <button class="admin-entry-btn" id="admin-trigger" type="button" title="Вход в кабинет владельца">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="9" rx="1.5"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span>Админка</span>
+        </button>
+        <button class="bag-btn" id="bag-trigger" type="button" aria-label="Открыть заказ">
+          <span>Заказ</span>
+          <span class="bag-btn__count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         SCREEN 1: FULL-BLEED EDITORIAL PHOTOGRAPHY HERO
+         ================================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          id="hero-photo"
+          src="./assets/editorial/hero_campaign.jpg"
+          alt=""
+          fetchpriority="high"
+        >
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <p class="mono-kicker mono-kicker--light" data-enter>ЧЕЛЯБИНСК · ПР. ЛЕНИНА, 19 · С 2018 ГОДА</p>
+          <h1 class="hero-title" data-enter>Нишевый парфюм на распив в&nbsp;Челябинске</h1>
+          <p class="hero-lead" data-enter>
+            Оригинальные ароматы от 3&nbsp;мл, чтобы спокойно примерить композицию на коже перед покупкой флакона.
+          </p>
+          <div class="hero-actions" data-enter>
+            <a class="btn btn-light" href="#catalog">Открыть каталог</a>
+            <a class="btn btn-ghost-light" href="#discovery-set">Набор из 5 хитов</a>
+          </div>
+        </div>
+
+        <div class="hero-bar" data-enter>
+          <div class="hero-fact">
+            <span class="hero-fact__idx">01</span>
+            <strong>Только оригиналы</strong>
+            <span>Более 146 ароматов в наличии и на предраспиве</span>
+          </div>
+          <div class="hero-fact">
+            <span class="hero-fact__idx">02</span>
+            <strong>Отливанты 3, 5 и 10&nbsp;мл</strong>
+            <span>Стеклянный атомайзер включён, сеты от 2&nbsp;мл</span>
+          </div>
+          <div class="hero-fact">
+            <span class="hero-fact__idx">03</span>
+            <strong>Оплата Долями от 2&nbsp;000&nbsp;₽</strong>
+            <span>На распивы, предраспивы и целые флаконы</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         INTERACTIVE LUXURY FRAGRANCE HOUSES RIBBON (CLICK TO FILTER)
+         ================================================================ -->
+    <div class="houses-ribbon" aria-label="Фильтр по парфюмерным домам">
+      <div class="houses-track" id="houses-track">
+        <button type="button" data-house="Louis Vuitton">Louis Vuitton</button>
+        <button type="button" data-house="Widian">Widian</button>
+        <button type="button" data-house="Tom Ford">Tom Ford</button>
+        <button type="button" data-house="Marc-Antoine Barrois">Marc-Antoine Barrois</button>
+        <button type="button" data-house="Chloé">Chloé Atelier des Fleurs</button>
+        <button type="button" data-house="Vertus">Vertus</button>
+        <button type="button" data-house="Vilhelm">Vilhelm Parfumerie</button>
+        <button type="button" data-house="Armani">Emporio Armani</button>
+        <button type="button" data-house="Dolce & Gabbana">Dolce &amp; Gabbana</button>
+        <button type="button" data-house="Hugo Boss">Hugo Boss</button>
+        <button type="button" data-house="Versace">Versace</button>
+        <button type="button" data-house="Viktor&Rolf">Viktor&amp;Rolf</button>
+        <button type="button" data-house="Louis Vuitton" aria-hidden="true" tabindex="-1">Louis Vuitton</button>
+        <button type="button" data-house="Widian" aria-hidden="true" tabindex="-1">Widian</button>
+        <button type="button" data-house="Tom Ford" aria-hidden="true" tabindex="-1">Tom Ford</button>
+        <button type="button" data-house="Marc-Antoine Barrois" aria-hidden="true" tabindex="-1">Marc-Antoine Barrois</button>
+        <button type="button" data-house="Chloé" aria-hidden="true" tabindex="-1">Chloé Atelier des Fleurs</button>
+        <button type="button" data-house="Vertus" aria-hidden="true" tabindex="-1">Vertus</button>
+        <button type="button" data-house="Vilhelm" aria-hidden="true" tabindex="-1">Vilhelm Parfumerie</button>
+        <button type="button" data-house="Armani" aria-hidden="true" tabindex="-1">Emporio Armani</button>
+        <button type="button" data-house="Dolce & Gabbana" aria-hidden="true" tabindex="-1">Dolce &amp; Gabbana</button>
+        <button type="button" data-house="Hugo Boss" aria-hidden="true" tabindex="-1">Hugo Boss</button>
+        <button type="button" data-house="Versace" aria-hidden="true" tabindex="-1">Versace</button>
+        <button type="button" data-house="Viktor&Rolf" aria-hidden="true" tabindex="-1">Viktor&amp;Rolf</button>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SCREEN 2: CURATED STUDIO BOTTLE CATALOG
+         ================================================================ -->
+    <section class="section catalog-section" id="catalog" aria-label="Каталог ароматов">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="mono-kicker">КОЛЛЕКЦИЯ · АКТУАЛЬНОЕ НАЛИЧИЕ</p>
+            <h2>Ароматы в наличии</h2>
+          </div>
+          <p>
+            Ищите по бренду, названию или ноте. Переключайте объём на карточке или сразу для всего каталога — стоимость пересчитается мгновенно.
+          </p>
+        </div>
+
+        <div class="catalog-bar reveal">
+          <div class="search-field">
+            <label class="sr-only" for="catalog-search">Поиск аромата</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <path d="M20 20l-4.2-4.2" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="Бренд, аромат или нота (Widian, Tom Ford, ваниль, лимон...)"
+              autocomplete="off"
+            >
+            <button class="search-clear" id="search-clear" type="button" aria-label="Очистить поиск" hidden>×</button>
+          </div>
+
+          <div class="filter-strip" role="tablist" aria-label="Категории ароматов">
+            <button class="filter-tab is-active" type="button" data-filter="all">Все</button>
+            <button class="filter-tab" type="button" data-filter="priced">С ценой за мл</button>
+            <button class="filter-tab" type="button" data-filter="unisex">Унисекс</button>
+            <button class="filter-tab" type="button" data-filter="women">Женские</button>
+            <button class="filter-tab" type="button" data-filter="men">Мужские</button>
+            <button class="filter-tab" type="button" data-filter="topset">Из набора ТОПЫ</button>
+          </div>
+        </div>
+
+        <div class="catalog-subbar reveal">
+          <span class="catalog-count" id="catalog-status">Показано 13 ароматов (в шоуруме более 146 позиций)</span>
+
+          <div class="catalog-tools">
+            <div class="global-vol" role="group" aria-label="Объём по умолчанию для всех карточек">
+              <span class="global-vol__label">Объём:</span>
+              <button class="global-vol__btn" type="button" data-global-ml="3">3&nbsp;мл</button>
+              <button class="global-vol__btn is-active" type="button" data-global-ml="5">5&nbsp;мл</button>
+              <button class="global-vol__btn" type="button" data-global-ml="10">10&nbsp;мл</button>
+            </div>
+
+            <label class="sort-select-wrap">
+              <span class="sr-only">Сортировка</span>
+              <select id="catalog-sort" class="sort-select">
+                <option value="default">По умолчанию</option>
+                <option value="priced">Сначала с ценой</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="alpha">По бренду А–Я</option>
+              </select>
+            </label>
+
+            <label class="stock-filter">
+              <input type="checkbox" id="only-in-stock" checked>
+              <span>В наличии</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="perfume-grid"></div>
+
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <p>По этому запросу совпадений нет.</p>
+          <button class="btn btn-dark" id="reset-filters" type="button">Показать все ароматы</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 3: ASYMMETRIC ARCHITECTURAL ATELIER VOLUME LEDGER
+         ================================================================ -->
+    <section class="section volumes-section" id="volumes" aria-label="Форматы отливантов">
+      <div class="container volumes-layout">
+        <div class="volumes-lead reveal">
+          <p class="mono-kicker">ФОРМАТ РАСПИВА · АТОМАЙЗЕР ВКЛЮЧЁН</p>
+          <h2>Сколько держится один отливант</h2>
+          <p>
+            Разливаем парфюм шприцем прямо из оригинального флакона в герметичный стеклянный атомайзер. Аромат сохраняет точную формулу, стойкость и шлейф.
+          </p>
+          <p class="volumes-lead__hint">
+            Нажмите на нужный формат справа — цены во всём каталоге сразу пересчитаются под этот объём.
+          </p>
+        </div>
+
+        <div class="volume-ledger reveal" id="volume-ledger">
+          <button class="ledger-row" type="button" data-pick-ml="3">
+            <span class="ledger-row__num">01</span>
+            <div class="ledger-row__main">
+              <div class="ledger-row__top">
+                <strong>3&nbsp;мл</strong>
+                <span class="ledger-row__spec">~45 РАСПЫЛЕНИЙ · 1–2 НЕДЕЛИ</span>
+              </div>
+              <p>Для первого знакомства: спокойно разнашиваете аромат в разную погоду перед решением о флаконе.</p>
+              <div class="ledger-gauge" aria-hidden="true"><span style="width: 30%"></span></div>
+            </div>
+            <span class="ledger-row__action">Выбрать →</span>
+          </button>
+
+          <button class="ledger-row is-active" type="button" data-pick-ml="5">
+            <span class="ledger-row__num">02</span>
+            <div class="ledger-row__main">
+              <div class="ledger-row__top">
+                <strong>5&nbsp;мл</strong>
+                <span class="ledger-row__spec">~75 РАСПЫЛЕНИЙ · 1–1,5 МЕСЯЦА</span>
+              </div>
+              <p>Самый популярный формат на каждый день. Легко помещается в сумку или ручную кладь в поездке.</p>
+              <div class="ledger-gauge" aria-hidden="true"><span style="width: 55%"></span></div>
+            </div>
+            <span class="ledger-row__action">Выбран</span>
+          </button>
+
+          <button class="ledger-row" type="button" data-pick-ml="10">
+            <span class="ledger-row__num">03</span>
+            <div class="ledger-row__main">
+              <div class="ledger-row__top">
+                <strong>10&nbsp;мл</strong>
+                <span class="ledger-row__spec">~150 РАСПЫЛЕНИЙ · 2–3 МЕСЯЦА</span>
+              </div>
+              <p>Полноценный сезонный запас любимой композиции в разы доступнее покупки целого флакона.</p>
+              <div class="ledger-gauge" aria-hidden="true"><span style="width: 100%"></span></div>
+            </div>
+            <span class="ledger-row__action">Выбрать →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 4: EDITORIAL DISCOVERY SET ("НАБОР ТОПЫ")
+         ================================================================ -->
+    <section class="section set-section" id="discovery-set" aria-label="Набор с ТОПами из 5 ароматов">
+      <div class="container set-grid">
+        <div class="set-photo-frame reveal">
+          <img
+            src="./assets/editorial/decant_set.jpg"
+            decoding="async"
+            alt="Пять стеклянных атомайзеров с парфюмом на травертине рядом с бархатным мешочком и коробкой"
+          >
+        </div>
+
+        <div class="set-details reveal">
+          <p class="mono-kicker mono-kicker--light">НАБОР СТУДИИ · ВЫГОДНЕЕ ПО ОТДЕЛЬНОСТИ</p>
+          <h2>Набор «ТОПЫ» из пяти ароматов</h2>
+          <p class="set-intro">
+            Пять главных бестселлеров студии в одном комплекте. Отливанты 2, 3 и 5&nbsp;мл упаковываем в бархатный мешочек, формат 10&nbsp;мл — в подарочную коробку.
+          </p>
+
+          <ul class="set-scents">
+            <li>
+              <span class="set-scents__idx">01</span>
+              <div>
+                <strong>Louis Vuitton Imagination</strong>
+                <span>Цитрусово-амбровый аромат чистоты и свежести на каждый день</span>
+              </div>
+            </li>
+            <li>
+              <span class="set-scents__idx">02</span>
+              <div>
+                <strong>Marc-Antoine Barrois Tilia</strong>
+                <span>Липово-медовый цветочный аромат с пудровым шлейфом</span>
+              </div>
+            </li>
+            <li>
+              <span class="set-scents__idx">03</span>
+              <div>
+                <strong>Hormone Paris Gaba</strong>
+                <span>Цитрусы, фрукты, фирменная минеральность, замша и лаванда</span>
+              </div>
+            </li>
+            <li>
+              <span class="set-scents__idx">04</span>
+              <div>
+                <strong>Genyum Painter</strong>
+                <span>Древесно-пряный универсальный аромат-кокон</span>
+              </div>
+            </li>
+            <li>
+              <span class="set-scents__idx">05</span>
+              <div>
+                <strong>Chloé Atelier des Fleurs Cedrus</strong>
+                <span>Прозрачный хрустальный древесный аромат в стиле Old Money</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="set-selector" id="set-vol-grid">
+            <button class="set-choice" type="button" data-vol="2" data-price="2900" data-pack="Бархатный мешочек">
+              <span>5 × 2&nbsp;мл</span>
+              <strong>2&nbsp;900&nbsp;₽</strong>
+            </button>
+            <button class="set-choice is-active" type="button" data-vol="3" data-price="4350" data-pack="Бархатный мешочек">
+              <span>5 × 3&nbsp;мл</span>
+              <strong>4&nbsp;350&nbsp;₽</strong>
+            </button>
+            <button class="set-choice" type="button" data-vol="5" data-price="7250" data-pack="Бархатный мешочек">
+              <span>5 × 5&nbsp;мл</span>
+              <strong>7&nbsp;250&nbsp;₽</strong>
+            </button>
+            <button class="set-choice" type="button" data-vol="10" data-price="14500" data-pack="Подарочная коробка">
+              <span>5 × 10&nbsp;мл</span>
+              <strong>14&nbsp;500&nbsp;₽</strong>
+            </button>
+          </div>
+
+          <div class="set-cta">
+            <div>
+              <span class="set-pack" id="set-pack-label">Бархатный мешочек · Долями 4 × 1&nbsp;088&nbsp;₽</span>
+              <strong class="set-price" id="set-price-out">4&nbsp;350&nbsp;₽</strong>
+            </div>
+            <button class="btn btn-light" id="add-set-btn" type="button">Добавить набор в заказ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 5: CHELYABINSK SHOWROOM, ДОЛЯМИ & DELIVERY
+         ================================================================ -->
+    <section class="section showroom-section" id="showroom" aria-label="Шоурум в Челябинске и доставка">
+      <div class="container showroom-grid">
+        <div class="showroom-photo reveal">
+          <img
+            src="./assets/editorial/showroom_editorial.jpg"
+            decoding="async"
+            alt="Интерьер парфюмерного салона с каменным столом для знакомства с ароматами и полками из дуба"
+          >
+        </div>
+
+        <div class="showroom-info reveal">
+          <p class="mono-kicker">ШОУРУМ · ДОСТАВКА ПО РОССИИ</p>
+          <h2>Познакомиться с ароматами вживую</h2>
+          <p class="showroom-address">Челябинск, проспект Ленина, 19, офис 5, 1 этаж</p>
+          <p class="showroom-note">
+            Вход со стороны проспекта Ленина, ориентир — вывеска «Тур Сервис». Можно спокойно протестировать ароматы на блоттерах и коже перед покупкой.
+          </p>
+
+          <dl class="hours-dl">
+            <div>
+              <dt>Вторник — пятница</dt>
+              <dd>12:30 – 19:00</dd>
+            </div>
+            <div>
+              <dt>Суббота — воскресенье</dt>
+              <dd>12:00 – 17:00</dd>
+            </div>
+            <div>
+              <dt>Понедельник</dt>
+              <dd>Выходной</dd>
+            </div>
+          </dl>
+
+          <div class="delivery-block">
+            <div>
+              <strong>Оплата Долями от 2&nbsp;000&nbsp;₽</strong>
+              <p>Действует на полноразмерные флаконы, распивы и предраспивы. Напишите «Оплачу Долями» — пришлём ссылку.</p>
+            </div>
+            <div>
+              <strong>Доставка по Челябинску и России</strong>
+              <p>Самовывоз из офиса, Яндекс Доставка по городу, отправка по России через СДЭК, 5Post, Ozon и Wildberries.</p>
+            </div>
+          </div>
+
+          <div class="showroom-actions">
+            <a class="btn btn-dark" href="https://vk.me/raspiv_parfum74" target="_blank" rel="noopener">Написать ВКонтакте</a>
+            <a class="btn btn-outline" href="https://t.me/+zQjS1oLevptmY2Ri" target="_blank" rel="noopener">Канал в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#hero">Raspiv Parfum 74</a>
+        <p>Оригинальная нишевая и люксовая парфюмерия на распив в Челябинске. Работаем с 2018 года.</p>
+        <button class="footer-admin-link" id="footer-admin-trigger" type="button">Вход для владельца (добавить или изменить ароматы)</button>
+      </div>
+
+      <div class="footer-col">
+        <strong>Контакты</strong>
+        <a href="tel:+79000869665">+7 (900) 086-96-65, Ромина Кузнецова</a>
+        <a href="https://vk.com/raspiv_parfum74" target="_blank" rel="noopener">vk.com/raspiv_parfum74</a>
+        <a href="https://t.me/+zQjS1oLevptmY2Ri" target="_blank" rel="noopener">Telegram-канал</a>
+      </div>
+
+      <div class="footer-col">
+        <strong>Шоурум</strong>
+        <span>Челябинск, пр. Ленина, 19, офис 5</span>
+        <span>Вт–Пт 12:30–19:00, Сб–Вс 12:00–17:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Quick Bag Bar (appears only when items are in order on mobile) -->
+  <button class="mobile-bag-bar" id="mobile-bag-bar" type="button" hidden>
+    <span class="mobile-bag-bar__left">
+      <strong>Оформить заказ</strong>
+      <span id="mobile-bag-meta">0 поз.</span>
+    </span>
+    <span class="mobile-bag-bar__sum" id="mobile-bag-sum">0&nbsp;₽</span>
+  </button>
+
+  <!-- ================================================================
+       FRAGRANCE DETAIL MODAL
+       ================================================================ -->
+  <div class="overlay" id="fragrance-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fm-title">
+    <div class="detail-dialog">
+      <button class="icon-close" id="fm-close" type="button" aria-label="Закрыть">×</button>
+      <div class="detail-stage">
+        <img id="fm-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="">
+      </div>
+      <div class="detail-body">
+        <p class="detail-brand" id="fm-brand"></p>
+        <h3 id="fm-title"></h3>
+        <p class="detail-family" id="fm-family"></p>
+        <p class="detail-desc" id="fm-desc"></p>
+
+        <div class="detail-pyramid" id="fm-pyramid"></div>
+
+        <div class="detail-order">
+          <div class="detail-vols" id="fm-vols"></div>
+          <div class="detail-buy-row">
+            <div>
+              <span class="detail-spritz" id="fm-spritz"></span>
+              <strong class="detail-price" id="fm-price"></strong>
+              <span class="detail-dolyami" id="fm-dolyami" hidden></span>
+            </div>
+            <button class="btn btn-dark" id="fm-add" type="button">Добавить в заказ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       SLIDE-OVER ORDER BAG DRAWER
+       ================================================================ -->
+  <div class="overlay overlay--drawer" id="bag-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Ваш заказ">
+    <aside class="bag-drawer">
+      <div class="bag-drawer__head">
+        <div>
+          <p class="mono-kicker">ОФОРМЛЕНИЕ БЕЗ ПРЕДОПЛАТЫ</p>
+          <h3>Ваш заказ</h3>
+        </div>
+        <button class="icon-close icon-close--inline" id="bag-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="dolyami-meter" id="dolyami-meter">
+        <div class="dolyami-meter__row">
+          <span id="dolyami-meter-text">Оплата Долями доступна от 2&nbsp;000&nbsp;₽</span>
+        </div>
+        <div class="dolyami-meter__bar"><span id="dolyami-meter-fill" style="width: 0%"></span></div>
+      </div>
+
+      <div class="bag-drawer__list" id="bag-items"></div>
+
+      <div class="bag-drawer__foot">
+        <label class="field-group">
+          <span>Способ получения</span>
+          <select id="bag-delivery">
+            <option value="Самовывоз (пр. Ленина, 19, офис 5)">Самовывоз, пр. Ленина, 19, офис 5</option>
+            <option value="Яндекс Доставка по Челябинску">Яндекс Доставка по Челябинску</option>
+            <option value="СДЭК">СДЭК по России</option>
+            <option value="5Post">5Post</option>
+            <option value="Ozon / Wildberries">Ozon / Wildberries</option>
+          </select>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="bag-dolyami">
+          <span>Оплачу Долями (4 платежа от 2&nbsp;000&nbsp;₽)</span>
+        </label>
+
+        <div class="bag-total-row">
+          <span>Итого по позициям с ценой</span>
+          <strong id="bag-total">0&nbsp;₽</strong>
+        </div>
+
+        <div class="bag-drawer__actions">
+          <button class="btn btn-dark" id="bag-copy-vk" type="button">Скопировать заказ для ВК</button>
+          <div class="bag-drawer__split">
+            <a class="btn btn-outline btn-sm" href="https://vk.me/raspiv_parfum74" target="_blank" rel="noopener">Открыть диалог ВК</a>
+            <a class="btn btn-outline btn-sm" id="bag-wa-link" href="https://wa.me/79000869665" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+          </div>
+        </div>
+        <p class="bag-hint" id="bag-note">Скопируйте список и вставьте в сообщения vk.me/raspiv_parfum74, либо сразу отправьте в WhatsApp.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================================================================
+       OWNER ADMIN PANEL MODAL (REAL ADD / EDIT / STOCK / PHOTO UPLOAD)
+       ================================================================ -->
+  <div class="overlay" id="admin-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="admin-dialog">
+      <div class="admin-head">
+        <div>
+          <p class="mono-kicker">АДМИН-ПАНЕЛЬ · 0 ₽/МЕС ОБСЛУЖИВАНИЯ</p>
+          <h3 id="admin-title">Кабинет владельца</h3>
+          <p class="admin-sub">Обновляйте цены за мл, наличие и добавляйте новинки прямо с телефона.</p>
+        </div>
+        <button class="icon-close icon-close--inline" id="admin-close" type="button" aria-label="Закрыть админ-панель">×</button>
+      </div>
+
+      <!-- Step 1: PIN Gate -->
+      <div class="admin-login" id="admin-login-view">
+        <p class="admin-login__hint">Введите ПИН-код владельца, чтобы добавлять новые ароматы с фото с телефона, менять стоимость за 1&nbsp;мл и скрывать закончившиеся позиции.</p>
+        <form class="admin-pin-form" id="admin-pin-form">
+          <label class="field-group">
+            <span>ПИН-код (для теста: <strong>7474</strong>)</span>
+            <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="8" value="7474" autocomplete="off" required>
+          </label>
+          <button class="btn btn-dark" type="submit">Войти в панель управления</button>
+        </form>
+        <p class="admin-error" id="admin-pin-error" hidden>Неверный ПИН-код. Для тестовой версии используйте 7474.</p>
+      </div>
+
+      <!-- Step 2: Unlocked Full Catalog Manager -->
+      <div class="admin-workspace" id="admin-workspace" hidden>
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab is-active" type="button" data-admin-tab="list">Все ароматы (<span id="admin-total-count">13</span>)</button>
+          <button class="admin-tab" type="button" data-admin-tab="add">+ Добавить новый аромат</button>
+        </div>
+
+        <!-- Tab 1: Live Price / Stock / Delete List -->
+        <div class="admin-pane" id="admin-pane-list">
+          <div class="admin-bar">
+            <input class="admin-search" id="admin-search" type="search" placeholder="Быстрый поиск по вашим позициям...">
+            <div class="admin-bar__actions">
+              <button class="btn btn-outline btn-sm" id="admin-export-json" type="button">Скачать базу</button>
+              <label class="btn btn-outline btn-sm file-btn-label">
+                <span>Загрузить базу</span>
+                <input id="admin-import-json" type="file" accept=".json,application/json" hidden>
+              </label>
+              <button class="btn btn-outline btn-sm" id="admin-reset-default" type="button">Сбросить тест</button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>Аромат</th>
+                  <th>Цена за 1&nbsp;мл (₽)</th>
+                  <th>3 / 5 / 10&nbsp;мл</th>
+                  <th>Наличие</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="admin-list-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Add New Perfume Form (with real file upload + live preview!) -->
+        <div class="admin-pane" id="admin-pane-add" hidden>
+          <form class="admin-add-form" id="admin-add-form">
+            <div class="form-grid-2">
+              <label class="field-group">
+                <span>Бренд *</span>
+                <input id="add-brand" type="text" placeholder="Например: Byredo" required>
+              </label>
+              <label class="field-group">
+                <span>Название аромата *</span>
+                <input id="add-name" type="text" placeholder="Например: Bal d'Afrique" required>
+              </label>
+            </div>
+
+            <div class="form-grid-3">
+              <label class="field-group">
+                <span>Категория</span>
+                <select id="add-gender">
+                  <option value="unisex">Унисекс</option>
+                  <option value="women">Женский</option>
+                  <option value="men">Мужской</option>
+                </select>
+              </label>
+              <label class="field-group">
+                <span>Цена за 1&nbsp;мл (₽)</span>
+                <input id="add-price" type="number" min="0" step="10" placeholder="Например: 320">
+              </label>
+              <label class="field-group">
+                <span>Семейство</span>
+                <input id="add-family" type="text" placeholder="Цитрусово-древесный">
+              </label>
+            </div>
+
+            <label class="field-group">
+              <span>Основные ноты (для карточки и поиска) *</span>
+              <input id="add-notes" type="text" placeholder="Бергамот, бархатцы, ветивер, кедр, амбра" required>
+            </label>
+
+            <div class="form-grid-3">
+              <label class="field-group">
+                <span>Верхние ноты</span>
+                <input id="add-top" type="text" placeholder="Бергамот, лимон, нероли">
+              </label>
+              <label class="field-group">
+                <span>Ноты сердца</span>
+                <input id="add-heart" type="text" placeholder="Фиалка, жасмин, цикламен">
+              </label>
+              <label class="field-group">
+                <span>Базовые ноты</span>
+                <input id="add-base" type="text" placeholder="Ветивер, кедр, мускус">
+              </label>
+            </div>
+
+            <label class="field-group">
+              <span>Краткое описание</span>
+              <textarea id="add-desc" rows="2" placeholder="Тёплый солнечный аромат с чистым древесным шлейфом..."></textarea>
+            </label>
+
+            <div class="photo-upload-row">
+              <div class="photo-upload-fields">
+                <label class="field-group">
+                  <span>Фото флакона с телефона или ПК</span>
+                  <input id="add-photo-file" type="file" accept="image/*">
+                </label>
+                <label class="field-group">
+                  <span>Или прямая ссылка на фото (URL)</span>
+                  <input id="add-photo-url" type="url" placeholder="https://...">
+                </label>
+              </div>
+              <div class="photo-preview-box">
+                <img id="add-photo-preview" src="./assets/editorial/decant_set.jpg" alt="Предпросмотр фото флакона">
+              </div>
+            </div>
+
+            <div class="admin-form-foot">
+              <label class="check-row">
+                <input type="checkbox" id="add-topset">
+                <span>Отметить как участник набора «ТОПЫ»</span>
+              </label>
+              <button class="btn btn-dark" type="submit">Опубликовать в каталог</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
