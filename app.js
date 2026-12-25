@@ -1,12 +1,18 @@
 /* ============================================================================
-   RASPIV PARFUM 74 — EDITORIAL STOREFRONT, ORDER BAG & WORKING OWNER ADMIN PANEL
-   - Persistent catalog (localStorage) + JSON import/export + phone photo upload
-   - Persistent customer order bag + real-time Долями 4-payment breakdown
-   - Global ml volume switching + clickable fragrance houses + smart sorting
+   RASPIV PARFUM 74 — EDITORIAL STOREFRONT, ORDER BAG & LIVE OWNER CABINET
+   - Live catalog loaded from ./catalog.json (no-store) for every visitor
+   - Hidden owner cabinet (#admin) with GitHub token verification & live publish
+   - Auto-compressed phone photo upload + persistent customer order bag
    ============================================================================ */
-const STORAGE_KEY = "raspiv_parfum74_catalog_v1";
+const REPO_OWNER = "Quryr";
+const REPO_NAME = "raspiv_parfum74";
+const CATALOG_FILE = "catalog.json";
+
+const LEGACY_STORAGE_KEY = "raspiv_parfum74_catalog_v1";
+const DRAFT_STORAGE_KEY = "raspiv_parfum74_draft_v2";
+const PUB_CACHE_KEY = "raspiv_parfum74_published_cache_v2";
+const TOKEN_STORAGE_KEY = "raspiv_parfum74_pub_token_v1";
 const BAG_STORAGE_KEY = "raspiv_parfum74_bag_v1";
-const ADMIN_PIN = "7474";
 const DOLYAMI_MIN = 2000;
 
 const DEFAULT_PERFUMES = [
@@ -278,21 +284,301 @@ const VOLUMES = [
   { ml: 10, spritz: "около 150 пшиков" }
 ];
 
-function loadPerfumes() {
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const clean = (b64 || "").replace(/\s+/g, "");
+  const binary = atob(clean);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function loadSavedToken() {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_PERFUMES);
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    return window.localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function saveToken(token) {
+  try {
+    if (token && token.trim()) window.localStorage.setItem(TOKEN_STORAGE_KEY, token.trim());
+    else window.localStorage.removeItem(TOKEN_STORAGE_KEY);
   } catch {}
+}
+
+function loadDraftState() {
+  try {
+    const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.dirty && Array.isArray(parsed.perfumes)) return parsed;
+  } catch {}
+  return null;
+}
+
+function saveDraftState(list, dirty) {
+  try {
+    if (!dirty) {
+      window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+      return;
+    }
+    window.localStorage.setItem(
+      DRAFT_STORAGE_KEY,
+      JSON.stringify({ dirty: true, updatedAt: new Date().toISOString(), perfumes: list })
+    );
+  } catch {}
+}
+
+function loadPublishedCache() {
+  try {
+    const raw = window.localStorage.getItem(PUB_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.perfumes) || !parsed.updatedAt) return null;
+    const ageMs = Date.now() - Date.parse(parsed.updatedAt);
+    if (!Number.isFinite(ageMs) || ageMs > 5 * 60 * 1000) {
+      window.localStorage.removeItem(PUB_CACHE_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function savePublishedCache(updatedAt, list) {
+  try {
+    window.localStorage.setItem(PUB_CACHE_KEY, JSON.stringify({ updatedAt, perfumes: list }));
+  } catch {}
+}
+
+function clearPublishedCache() {
+  try {
+    window.localStorage.removeItem(PUB_CACHE_KEY);
+  } catch {}
+}
+
+try {
+  window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+} catch {}
+
+let hasUnsavedChanges = false;
+let lastPublishedAt = null;
+let serverPerfumesSnapshot = structuredClone(DEFAULT_PERFUMES);
+
+function loadInitialPerfumes() {
+  const draft = loadDraftState();
+  if (draft) {
+    hasUnsavedChanges = true;
+    return draft.perfumes;
+  }
+  const pubCache = loadPublishedCache();
+  if (pubCache) {
+    lastPublishedAt = pubCache.updatedAt;
+    serverPerfumesSnapshot = structuredClone(pubCache.perfumes);
+    return structuredClone(pubCache.perfumes);
+  }
   return structuredClone(DEFAULT_PERFUMES);
 }
 
-let perfumes = loadPerfumes();
+let perfumes = loadInitialPerfumes();
 
-function savePerfumes() {
+function markCatalogDirty() {
+  hasUnsavedChanges = true;
+  saveDraftState(perfumes, true);
+  updatePublishBarUi();
+}
+
+async function verifyPublishToken(rawToken) {
+  const token = (rawToken || "").trim();
+  if (!token) return { ok: false, error: "Введите личный ключ доступа" };
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(perfumes));
+    const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json"
+      }
+    });
+    if (res.status === 401 || res.status === 403 || res.status === 404) {
+      return { ok: false, error: "Ключ не подошёл или истёк срок действия" };
+    }
+    if (!res.ok) {
+      return { ok: false, error: `Ошибка проверки ключа (${res.status})` };
+    }
+    const repo = await res.json();
+    if (!repo?.permissions || repo.permissions.push !== true) {
+      return { ok: false, error: "У этого ключа нет прав на публикацию изменений" };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Нет связи с сервером публикации, проверьте интернет" };
+  }
+}
+
+async function fetchCatalogFromGitHubApi(rawToken) {
+  const token = (rawToken || "").trim();
+  if (!token) return null;
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CATALOG_FILE}?t=${Date.now()}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json"
+        },
+        cache: "no-store"
+      }
+    );
+    if (!res.ok) return null;
+    const meta = await res.json();
+    if (!meta?.content) return null;
+    const parsed = JSON.parse(base64ToUtf8(meta.content));
+    if (parsed && Array.isArray(parsed.perfumes)) {
+      return { perfumes: parsed.perfumes, updatedAt: parsed.updatedAt || null };
+    }
+  } catch {}
+  return null;
+}
+
+async function uploadPhotoToGitHub(token, repoPath, dataUrl) {
+  const match = /^data:image\/[a-zA-Z0-9.+-]+;base64,(.+)$/.exec(dataUrl || "");
+  if (!match) return { ok: false, error: "Неверный формат загруженного фото" };
+  const base64Body = match[1];
+  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json",
+    "Content-Type": "application/json"
+  };
+
+  let sha;
+  const getRes = await fetch(`${apiUrl}?t=${Date.now()}`, { headers, cache: "no-store" });
+  if (getRes.ok) {
+    const meta = await getRes.json();
+    sha = meta?.sha;
+  }
+
+  const putRes = await fetch(apiUrl, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({
+      message: `Загрузка фото аромата: ${repoPath}`,
+      content: base64Body,
+      ...(sha ? { sha } : {})
+    })
+  });
+  if (!putRes.ok) {
+    const err = await putRes.json().catch(() => ({}));
+    return { ok: false, error: err?.message || `Ошибка загрузки фото (${putRes.status})` };
+  }
+  return { ok: true, publicPath: `./${repoPath}` };
+}
+
+async function publishCatalogToGitHub(rawToken, list, onProgress) {
+  const token = (rawToken || "").trim();
+  if (!token) return { ok: false, error: "Нет активного ключа доступа" };
+
+  const cleanList = structuredClone(list);
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json",
+    "Content-Type": "application/json"
+  };
+
+  try {
+    for (let i = 0; i < cleanList.length; i += 1) {
+      const item = cleanList[i];
+      if (typeof item.img === "string" && item.img.startsWith("data:image/")) {
+        if (onProgress) onProgress(`Загрузка фото: ${item.brand} ${item.name}...`);
+        const safeId = String(item.id || `item-${Date.now()}-${i}`).replace(/[^a-zA-Z0-9_-]/g, "");
+        const repoPath = `assets/uploads/${safeId}.jpg`;
+        const up = await uploadPhotoToGitHub(token, repoPath, item.img);
+        if (!up.ok) return up;
+        item.img = up.publicPath;
+      }
+    }
+
+    if (onProgress) onProgress("Сохранение каталога на сервер...");
+    const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CATALOG_FILE}`;
+    const updatedAt = new Date().toISOString();
+    const payload = {
+      version: 1,
+      updatedAt,
+      perfumes: cleanList
+    };
+    const encoded = utf8ToBase64(JSON.stringify(payload, null, 2));
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      let sha;
+      const getRes = await fetch(`${apiUrl}?t=${Date.now()}`, { headers, cache: "no-store" });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta?.sha;
+      }
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `Обновление каталога через Кабинет (${new Date().toLocaleString("ru-RU")})`,
+          content: encoded,
+          ...(sha ? { sha } : {})
+        })
+      });
+      if (putRes.status === 409 && attempt === 0) continue;
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        return { ok: false, error: err?.message || `Ошибка публикации (${putRes.status})` };
+      }
+      return { ok: true, updatedAt, perfumes: cleanList };
+    }
+    return { ok: false, error: "Конфликт версий при сохранении, попробуйте ещё раз" };
+  } catch {
+    return { ok: false, error: "Сбой сети при публикации, проверьте интернет" };
+  }
+}
+
+async function initRemoteCatalog() {
+  try {
+    const res = await fetch(`./${CATALOG_FILE}?v=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const remote = await res.json();
+    if (!remote || !Array.isArray(remote.perfumes)) return;
+
+    const pubCache = loadPublishedCache();
+    if (pubCache) {
+      const remoteTs = Date.parse(remote.updatedAt || "");
+      const cacheTs = Date.parse(pubCache.updatedAt || "");
+      if (Number.isFinite(remoteTs) && Number.isFinite(cacheTs) && remoteTs >= cacheTs) {
+        clearPublishedCache();
+      } else {
+        return; // keep just-published data until GitHub Pages finishes CDN refresh
+      }
+    }
+
+    serverPerfumesSnapshot = structuredClone(remote.perfumes);
+    lastPublishedAt = remote.updatedAt || null;
+
+    if (!hasUnsavedChanges) {
+      perfumes = structuredClone(remote.perfumes);
+      perfumes.forEach((p) => {
+        if (!selectedVols.has(p.id)) selectedVols.set(p.id, globalMl);
+      });
+      renderCatalog();
+      if (adminUnlocked) renderAdminList();
+    }
   } catch {}
 }
 
@@ -414,15 +700,25 @@ const fmPrice = document.getElementById("fm-price");
 const fmDolyami = document.getElementById("fm-dolyami");
 const fmAdd = document.getElementById("fm-add");
 
-const adminTrigger = document.getElementById("admin-trigger");
-const footerAdminTrigger = document.getElementById("footer-admin-trigger");
+const privacyTrigger = document.getElementById("privacy-trigger");
+const privacyModal = document.getElementById("privacy-modal");
+const privacyClose = document.getElementById("privacy-close");
+
 const adminModal = document.getElementById("admin-modal");
 const adminClose = document.getElementById("admin-close");
+const adminLogoutBtn = document.getElementById("admin-logout-btn");
 const adminLoginView = document.getElementById("admin-login-view");
 const adminWorkspace = document.getElementById("admin-workspace");
 const adminPinForm = document.getElementById("admin-pin-form");
 const adminPinInput = document.getElementById("admin-pin-input");
+const adminLoginSubmit = document.getElementById("admin-login-submit");
 const adminPinError = document.getElementById("admin-pin-error");
+const adminPublishBar = document.getElementById("admin-publish-bar");
+const adminPubTitle = document.getElementById("admin-pub-title");
+const adminPubSub = document.getElementById("admin-pub-sub");
+const adminPublishBtn = document.getElementById("admin-publish-btn");
+const adminDiscardBtn = document.getElementById("admin-discard-btn");
+const adminPubFeedback = document.getElementById("admin-pub-feedback");
 const adminTabBtns = Array.from(document.querySelectorAll("[data-admin-tab]"));
 const adminPaneList = document.getElementById("admin-pane-list");
 const adminPaneAdd = document.getElementById("admin-pane-add");
@@ -431,11 +727,14 @@ const adminSearch = document.getElementById("admin-search");
 const adminListBody = document.getElementById("admin-list-body");
 const adminExportBtn = document.getElementById("admin-export-json");
 const adminImportInput = document.getElementById("admin-import-json");
-const adminResetBtn = document.getElementById("admin-reset-default");
 const adminAddForm = document.getElementById("admin-add-form");
 const addPhotoFile = document.getElementById("add-photo-file");
 const addPhotoUrl = document.getElementById("add-photo-url");
 const addPhotoPreview = document.getElementById("add-photo-preview");
+
+let activePubToken = loadSavedToken();
+let authBusy = false;
+let publishBusy = false;
 
 const toastEl = document.getElementById("toast");
 let toastTimer = null;
@@ -742,47 +1041,271 @@ addSetBtn.addEventListener("click", () => {
   );
 });
 
-/* 6. Working Owner Admin Panel (PIN Gate, Edit Prices, Toggle Stock, Add Perfume, Delete, Import/Export) */
-function openAdminModal() {
+/* 6. Privacy Policy Modal & Hidden Owner Cabinet (#admin) with Live GitHub Publish */
+function openPrivacyModal() {
+  if (!privacyModal) return;
+  privacyModal.classList.add("is-open");
+  privacyModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closePrivacyModal() {
+  if (!privacyModal) return;
+  privacyModal.classList.remove("is-open");
+  privacyModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+if (privacyTrigger) privacyTrigger.addEventListener("click", openPrivacyModal);
+if (privacyClose) privacyClose.addEventListener("click", closePrivacyModal);
+if (privacyModal) {
+  privacyModal.addEventListener("click", (e) => {
+    if (e.target === privacyModal) closePrivacyModal();
+  });
+}
+
+function setPubFeedback(msg, kind) {
+  if (!adminPubFeedback) return;
+  if (!msg) {
+    adminPubFeedback.hidden = true;
+    adminPubFeedback.textContent = "";
+    adminPubFeedback.className = "admin-pub-feedback";
+    return;
+  }
+  adminPubFeedback.hidden = false;
+  adminPubFeedback.textContent = msg;
+  adminPubFeedback.className = `admin-pub-feedback${kind === "ok" ? " is-ok" : kind === "err" ? " is-err" : ""}`;
+}
+
+function updatePublishBarUi() {
+  if (!adminPublishBar) return;
+  adminPublishBar.classList.toggle("is-dirty", hasUnsavedChanges);
+  if (adminDiscardBtn) adminDiscardBtn.hidden = !hasUnsavedChanges;
+  if (adminPublishBtn) {
+    adminPublishBtn.disabled = publishBusy;
+    adminPublishBtn.textContent = publishBusy
+      ? "Публикация..."
+      : hasUnsavedChanges
+        ? "Опубликовать для всех"
+        : "Опубликовать сейчас";
+  }
+  if (adminPubTitle && adminPubSub) {
+    if (hasUnsavedChanges) {
+      adminPubTitle.textContent = "Есть неопубликованные правки (черновик)";
+      adminPubSub.textContent = "Нажмите «Опубликовать для всех», чтобы новые цены и ароматы увидели все клиенты.";
+    } else {
+      adminPubTitle.textContent = "Все изменения опубликованы на сайте";
+      adminPubSub.textContent = lastPublishedAt
+        ? `Последнее обновление: ${new Date(lastPublishedAt).toLocaleString("ru-RU")}`
+        : "После правок нажмите «Опубликовать для всех», чтобы обновить сайт для всех клиентов.";
+    }
+  }
+}
+
+async function syncAdminFromGitHub() {
+  if (!activePubToken || hasUnsavedChanges) return;
+  const fresh = await fetchCatalogFromGitHubApi(activePubToken);
+  if (fresh && Array.isArray(fresh.perfumes)) {
+    serverPerfumesSnapshot = structuredClone(fresh.perfumes);
+    perfumes = structuredClone(fresh.perfumes);
+    lastPublishedAt = fresh.updatedAt || lastPublishedAt;
+    perfumes.forEach((p) => {
+      if (!selectedVols.has(p.id)) selectedVols.set(p.id, globalMl);
+    });
+    renderCatalog();
+    renderAdminList();
+    updatePublishBarUi();
+  }
+}
+
+async function enterAdminWorkspace() {
+  adminUnlocked = true;
+  adminPinError.hidden = true;
+  adminLoginView.hidden = true;
+  adminWorkspace.hidden = false;
+  if (adminLogoutBtn) adminLogoutBtn.hidden = false;
+  renderAdminList();
+  updatePublishBarUi();
+  await syncAdminFromGitHub();
+}
+
+async function openAdminModal() {
   adminModal.classList.add("is-open");
   adminModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   adminPinError.hidden = true;
-  if (adminUnlocked) {
+  setPubFeedback("", "");
+
+  if (adminUnlocked && activePubToken) {
     adminLoginView.hidden = true;
     adminWorkspace.hidden = false;
+    if (adminLogoutBtn) adminLogoutBtn.hidden = false;
     renderAdminList();
-  } else {
+    updatePublishBarUi();
+    syncAdminFromGitHub();
+    return;
+  }
+
+  if (activePubToken && !authBusy) {
     adminLoginView.hidden = false;
     adminWorkspace.hidden = true;
-    adminPinInput.focus();
+    adminPinInput.value = activePubToken;
+    authBusy = true;
+    if (adminLoginSubmit) {
+      adminLoginSubmit.disabled = true;
+      adminLoginSubmit.textContent = "Проверка ключа...";
+    }
+    const check = await verifyPublishToken(activePubToken);
+    authBusy = false;
+    if (adminLoginSubmit) {
+      adminLoginSubmit.disabled = false;
+      adminLoginSubmit.textContent = "Войти в кабинет";
+    }
+    if (check.ok) {
+      await enterAdminWorkspace();
+      return;
+    }
+    saveToken("");
+    activePubToken = "";
+    adminPinInput.value = "";
   }
+
+  adminLoginView.hidden = false;
+  adminWorkspace.hidden = true;
+  if (adminLogoutBtn) adminLogoutBtn.hidden = true;
+  adminPinInput.focus();
+}
+
+function clearAdminRouteUrl() {
+  try {
+    const url = new URL(window.location.href);
+    let changed = false;
+    if (url.hash === "#admin") {
+      url.hash = "";
+      changed = true;
+    }
+    if (url.searchParams.has("admin")) {
+      url.searchParams.delete("admin");
+      changed = true;
+    }
+    if (changed) {
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+  } catch {}
 }
 
 function closeAdminModal() {
   adminModal.classList.remove("is-open");
   adminModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  clearAdminRouteUrl();
 }
 
-adminTrigger.addEventListener("click", openAdminModal);
-if (footerAdminTrigger) footerAdminTrigger.addEventListener("click", openAdminModal);
+function checkAdminRoute() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (window.location.hash === "#admin" || params.get("admin") === "1") {
+      openAdminModal();
+    }
+  } catch {}
+}
+
+window.addEventListener("hashchange", checkAdminRoute);
 adminClose.addEventListener("click", closeAdminModal);
 adminModal.addEventListener("click", (e) => { if (e.target === adminModal) closeAdminModal(); });
 
-adminPinForm.addEventListener("submit", (e) => {
+if (adminLogoutBtn) {
+  adminLogoutBtn.addEventListener("click", () => {
+    saveToken("");
+    activePubToken = "";
+    adminUnlocked = false;
+    adminPinInput.value = "";
+    adminWorkspace.hidden = true;
+    adminLoginView.hidden = false;
+    adminLogoutBtn.hidden = true;
+    setPubFeedback("", "");
+    showToast("Вышли из кабинета на этом устройстве");
+  });
+}
+
+adminPinForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (adminPinInput.value.trim() === ADMIN_PIN) {
-    adminUnlocked = true;
-    adminPinError.hidden = true;
-    adminLoginView.hidden = true;
-    adminWorkspace.hidden = false;
-    renderAdminList();
-    showToast("Вход в кабинет владельца выполнен");
+  if (authBusy) return;
+  const candidate = adminPinInput.value.trim();
+  adminPinError.hidden = true;
+  authBusy = true;
+  if (adminLoginSubmit) {
+    adminLoginSubmit.disabled = true;
+    adminLoginSubmit.textContent = "Проверка ключа...";
+  }
+  const check = await verifyPublishToken(candidate);
+  authBusy = false;
+  if (adminLoginSubmit) {
+    adminLoginSubmit.disabled = false;
+    adminLoginSubmit.textContent = "Войти в кабинет";
+  }
+
+  if (check.ok) {
+    activePubToken = candidate;
+    saveToken(candidate);
+    await enterAdminWorkspace();
+    showToast("Вход в кабинет выполнен");
   } else {
+    adminPinError.textContent = check.error || "Ключ не подошёл";
     adminPinError.hidden = false;
   }
 });
+
+if (adminPublishBtn) {
+  adminPublishBtn.addEventListener("click", async () => {
+    if (publishBusy) return;
+    if (!activePubToken) {
+      setPubFeedback("Сессия истекла, войдите в кабинет повторно.", "err");
+      return;
+    }
+    publishBusy = true;
+    updatePublishBarUi();
+    setPubFeedback("Подготовка публикации...", "");
+
+    const res = await publishCatalogToGitHub(activePubToken, perfumes, (stepMsg) => {
+      setPubFeedback(stepMsg, "");
+    });
+
+    publishBusy = false;
+    if (res.ok) {
+      perfumes = structuredClone(res.perfumes);
+      serverPerfumesSnapshot = structuredClone(res.perfumes);
+      lastPublishedAt = res.updatedAt;
+      hasUnsavedChanges = false;
+      saveDraftState(perfumes, false);
+      savePublishedCache(res.updatedAt, perfumes);
+      renderAdminList();
+      renderCatalog();
+      updatePublishBarUi();
+      setPubFeedback("Опубликовано! Все клиенты увидят обновлённый каталог через 30–60 секунд.", "ok");
+      showToast("Изменения опубликованы на сайт");
+    } else {
+      updatePublishBarUi();
+      setPubFeedback(res.error || "Не удалось опубликовать изменения", "err");
+    }
+  });
+}
+
+if (adminDiscardBtn) {
+  adminDiscardBtn.addEventListener("click", async () => {
+    if (!window.confirm("Отменить неопубликованные правки и вернуть текущую версию сайта?")) return;
+    hasUnsavedChanges = false;
+    saveDraftState(perfumes, false);
+    perfumes = structuredClone(serverPerfumesSnapshot);
+    perfumes.forEach((p) => selectedVols.set(p.id, globalMl));
+    renderAdminList();
+    renderCatalog();
+    updatePublishBarUi();
+    setPubFeedback("", "");
+    showToast("Черновик отменён, показана текущая версия сайта");
+    await syncAdminFromGitHub();
+  });
+}
 
 function switchAdminTab(tabName) {
   adminTabBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.adminTab === tabName));
@@ -836,7 +1359,7 @@ adminListBody.addEventListener("input", (e) => {
   if (!p) return;
   const val = Number(inp.value);
   p.pricePerMl = val > 0 ? Math.round(val) : null;
-  savePerfumes();
+  markCatalogDirty();
   const cell = adminListBody.querySelector(`[data-admin-calc="${p.id}"]`);
   if (cell) {
     cell.textContent = p.pricePerMl
@@ -852,7 +1375,7 @@ adminListBody.addEventListener("change", (e) => {
   const p = perfumes.find((it) => it.id === cb.dataset.adminStock);
   if (!p) return;
   p.inStock = cb.checked;
-  savePerfumes();
+  markCatalogDirty();
   renderAdminList();
   renderCatalog();
   showToast(p.inStock ? `${p.brand} ${p.name} снова в каталоге` : `${p.brand} ${p.name} скрыт из наличия`);
@@ -864,21 +1387,14 @@ adminListBody.addEventListener("click", (e) => {
   const id = del.dataset.adminDel;
   const idx = perfumes.findIndex((it) => it.id === id);
   if (idx >= 0) {
+    const target = perfumes[idx];
+    if (!window.confirm(`Удалить «${target.brand} ${target.name}» из каталога?`)) return;
     const removed = perfumes.splice(idx, 1)[0];
-    savePerfumes();
+    markCatalogDirty();
     renderAdminList();
     renderCatalog();
     showToast(`Удалено: ${removed.brand} ${removed.name}`);
   }
-});
-
-adminResetBtn.addEventListener("click", () => {
-  perfumes = structuredClone(DEFAULT_PERFUMES);
-  perfumes.forEach((p) => selectedVols.set(p.id, globalMl));
-  savePerfumes();
-  renderAdminList();
-  renderCatalog();
-  showToast("Восстановлена исходная тестовая подборка");
 });
 
 adminExportBtn.addEventListener("click", () => {
@@ -888,7 +1404,7 @@ adminExportBtn.addEventListener("click", () => {
   a.download = "raspiv_parfum74_catalog.json";
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast("Файл каталога сохранён");
+  showToast("Резервная копия каталога сохранена");
 });
 
 adminImportInput.addEventListener("change", async () => {
@@ -897,42 +1413,68 @@ adminImportInput.addEventListener("change", async () => {
   try {
     const text = await file.text();
     const parsed = JSON.parse(text);
-    if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].brand && parsed[0].name) {
-      perfumes = parsed;
+    const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.perfumes) ? parsed.perfumes : null;
+    if (list && list.length > 0 && list[0].brand && list[0].name) {
+      perfumes = list;
       perfumes.forEach((p) => selectedVols.set(p.id, globalMl));
-      savePerfumes();
+      markCatalogDirty();
       renderAdminList();
       renderCatalog();
-      showToast(`Загружено ароматов: ${perfumes.length}`);
+      showToast(`Загружено ароматов: ${perfumes.length}. Нажмите «Опубликовать для всех»`);
     } else {
       showToast("Неверный формат JSON-файла");
     }
   } catch {
-    showToast("Не удалось прочитать файл базы");
+    showToast("Не удалось прочитать файл копии");
   }
   adminImportInput.value = "";
 });
 
-function readFileAsDataUrl(file) {
+function compressImageToDataUrl(file, maxSide = 900, quality = 0.82) {
   return new Promise((resolve) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
     reader.onerror = () => resolve("");
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onerror = () => resolve(typeof reader.result === "string" ? reader.result : "");
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return resolve(typeof reader.result === "string" ? reader.result : "");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = String(reader.result);
+    };
     reader.readAsDataURL(file);
   });
 }
 
+let pendingUploadedPhotoDataUrl = "";
+
 addPhotoFile.addEventListener("change", async () => {
+  pendingUploadedPhotoDataUrl = "";
   if (addPhotoFile.files && addPhotoFile.files[0]) {
-    const dataUrl = await readFileAsDataUrl(addPhotoFile.files[0]);
-    if (dataUrl) addPhotoPreview.src = dataUrl;
+    const dataUrl = await compressImageToDataUrl(addPhotoFile.files[0]);
+    if (dataUrl) {
+      pendingUploadedPhotoDataUrl = dataUrl;
+      addPhotoPreview.src = dataUrl;
+    }
   }
 });
 
 addPhotoUrl.addEventListener("input", () => {
   const u = addPhotoUrl.value.trim();
   if (u) addPhotoPreview.src = u;
-  else if (!addPhotoFile.files?.length) addPhotoPreview.src = "./assets/editorial/decant_set.jpg";
+  else if (pendingUploadedPhotoDataUrl) addPhotoPreview.src = pendingUploadedPhotoDataUrl;
+  else addPhotoPreview.src = "./assets/editorial/decant_set.jpg";
 });
 
 adminAddForm.addEventListener("submit", async (e) => {
@@ -950,8 +1492,10 @@ adminAddForm.addEventListener("submit", async (e) => {
   const inTopSet = document.getElementById("add-topset").checked;
 
   let imgSrc = "./assets/editorial/decant_set.jpg";
-  if (addPhotoFile.files && addPhotoFile.files[0]) {
-    const dataUrl = await readFileAsDataUrl(addPhotoFile.files[0]);
+  if (pendingUploadedPhotoDataUrl) {
+    imgSrc = pendingUploadedPhotoDataUrl;
+  } else if (addPhotoFile.files && addPhotoFile.files[0]) {
+    const dataUrl = await compressImageToDataUrl(addPhotoFile.files[0]);
     if (dataUrl) imgSrc = dataUrl;
   } else if (addPhotoUrl.value.trim()) {
     imgSrc = addPhotoUrl.value.trim();
@@ -977,13 +1521,14 @@ adminAddForm.addEventListener("submit", async (e) => {
 
   perfumes.unshift(newItem);
   selectedVols.set(newItem.id, globalMl);
-  savePerfumes();
+  markCatalogDirty();
   adminAddForm.reset();
+  pendingUploadedPhotoDataUrl = "";
   addPhotoPreview.src = "./assets/editorial/decant_set.jpg";
   renderAdminList();
   renderCatalog();
   switchAdminTab("list");
-  showToast(`Добавлен в каталог: ${brand} ${name}`);
+  showToast(`Добавлен: ${brand} ${name}. Нажмите «Опубликовать для всех»`);
 });
 
 /* 7. Persistent Order Bag Drawer + Live Долями Progress Meter */
@@ -1127,8 +1672,11 @@ window.addEventListener("keydown", (e) => {
     if (modalEl.classList.contains("is-open")) closeFragranceModal();
     if (bagDrawer.classList.contains("is-open")) closeBag();
     if (adminModal.classList.contains("is-open")) closeAdminModal();
+    if (privacyModal && privacyModal.classList.contains("is-open")) closePrivacyModal();
   }
 });
 
 renderCatalog();
 renderBag();
+initRemoteCatalog();
+checkAdminRoute();

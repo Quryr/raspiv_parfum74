@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=20261225">
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -29,13 +29,6 @@
       </nav>
 
       <div class="header-right">
-        <button class="admin-entry-btn" id="admin-trigger" type="button" title="Вход в кабинет владельца">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <rect x="4" y="11" width="16" height="9" rx="1.5"></rect>
-            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-          </svg>
-          <span>Админка</span>
-        </button>
         <button class="bag-btn" id="bag-trigger" type="button" aria-label="Открыть заказ">
           <span>Заказ</span>
           <span class="bag-btn__count" id="bag-count">0</span>
@@ -410,7 +403,7 @@
       <div class="footer-brand">
         <a class="brand" href="#hero">Raspiv Parfum 74</a>
         <p>Оригинальная нишевая и люксовая парфюмерия на распив в Челябинске. Работаем с 2018 года.</p>
-        <button class="footer-admin-link" id="footer-admin-trigger" type="button">Вход для владельца (добавить или изменить ароматы)</button>
+        <p class="footer-legal">Информация на сайте носит ознакомительный характер и не является публичной офертой (ст. 437 ГК РФ). <button class="footer-legal-link" id="privacy-trigger" type="button">Политика конфиденциальности</button></p>
       </div>
 
       <div class="footer-col">
@@ -526,34 +519,69 @@
   </div>
 
   <!-- ================================================================
-       OWNER ADMIN PANEL MODAL (REAL ADD / EDIT / STOCK / PHOTO UPLOAD)
+       PRIVACY POLICY MODAL (152-FZ)
+       ================================================================ -->
+  <div class="overlay" id="privacy-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="privacy-dialog">
+      <div class="admin-head">
+        <div>
+          <p class="mono-kicker">152-ФЗ · ПЕРСОНАЛЬНЫЕ ДАННЫЕ</p>
+          <h3 id="privacy-title">Политика конфиденциальности</h3>
+        </div>
+        <button class="icon-close icon-close--inline" id="privacy-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="privacy-body">
+        <p>Настоящий сайт носит информационный характер и не является публичной офертой (ст. 437 ГК РФ). Оплата и оформление заказа на сайте не производятся.</p>
+        <p>Сайт не собирает, не передаёт третьим лицам и не хранит на сервере персональные данные посетителей. Состав выбранной корзины сохраняется локально в памяти вашего браузера для удобства выбора.</p>
+        <p>При нажатии кнопок перехода в ВКонтакте, Telegram или WhatsApp вы самостоятельно направляете сообщение менеджеру шоурума в выбранном мессенджере.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       OWNER ADMIN PANEL MODAL (HIDDEN #admin ENTRY + LIVE GITHUB PUBLISH)
        ================================================================ -->
   <div class="overlay" id="admin-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="admin-title">
     <div class="admin-dialog">
       <div class="admin-head">
         <div>
-          <p class="mono-kicker">АДМИН-ПАНЕЛЬ · 0 ₽/МЕС ОБСЛУЖИВАНИЯ</p>
-          <h3 id="admin-title">Кабинет владельца</h3>
+          <p class="mono-kicker">КАБИНЕТ ВЛАДЕЛЬЦА · ПУБЛИКАЦИЯ НА САЙТ</p>
+          <h3 id="admin-title">Управление каталогом</h3>
           <p class="admin-sub">Обновляйте цены за мл, наличие и добавляйте новинки прямо с телефона.</p>
         </div>
-        <button class="icon-close icon-close--inline" id="admin-close" type="button" aria-label="Закрыть админ-панель">×</button>
+        <div class="admin-head__actions">
+          <button class="btn btn-outline btn-sm" id="admin-logout-btn" type="button" hidden>Выйти</button>
+          <button class="icon-close icon-close--inline" id="admin-close" type="button" aria-label="Закрыть кабинет">×</button>
+        </div>
       </div>
 
-      <!-- Step 1: PIN Gate -->
+      <!-- Step 1: Personal Access Key Gate -->
       <div class="admin-login" id="admin-login-view">
-        <p class="admin-login__hint">Введите ПИН-код владельца, чтобы добавлять новые ароматы с фото с телефона, менять стоимость за 1&nbsp;мл и скрывать закончившиеся позиции.</p>
+        <p class="admin-login__hint">Введите личный ключ доступа владельца. Ключ проверяется на сервере публикации и запоминается на этом устройстве.</p>
         <form class="admin-pin-form" id="admin-pin-form">
           <label class="field-group">
-            <span>ПИН-код (для теста: <strong>7474</strong>)</span>
-            <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="8" value="7474" autocomplete="off" required>
+            <span>Личный ключ доступа</span>
+            <input id="admin-pin-input" type="password" placeholder="Вставьте личный ключ..." autocomplete="off" spellcheck="false" required>
           </label>
-          <button class="btn btn-dark" type="submit">Войти в панель управления</button>
+          <button class="btn btn-dark" id="admin-login-submit" type="submit">Войти в кабинет</button>
         </form>
-        <p class="admin-error" id="admin-pin-error" hidden>Неверный ПИН-код. Для тестовой версии используйте 7474.</p>
+        <p class="admin-error" id="admin-pin-error" hidden></p>
       </div>
 
       <!-- Step 2: Unlocked Full Catalog Manager -->
       <div class="admin-workspace" id="admin-workspace" hidden>
+        <div class="admin-publish-bar" id="admin-publish-bar">
+          <div class="admin-publish-info">
+            <strong id="admin-pub-title">Все изменения опубликованы на сайте</strong>
+            <span id="admin-pub-sub">После правок нажмите «Опубликовать для всех», чтобы цены и ароматы обновились у всех клиентов.</span>
+          </div>
+          <div class="admin-publish-actions">
+            <button class="btn btn-outline btn-sm" id="admin-discard-btn" type="button" hidden>Отменить черновик</button>
+            <button class="btn btn-dark" id="admin-publish-btn" type="button">Опубликовать для всех</button>
+          </div>
+        </div>
+        <p class="admin-pub-feedback" id="admin-pub-feedback" hidden></p>
+
         <div class="admin-tabs" role="tablist">
           <button class="admin-tab is-active" type="button" data-admin-tab="list">Все ароматы (<span id="admin-total-count">13</span>)</button>
           <button class="admin-tab" type="button" data-admin-tab="add">+ Добавить новый аромат</button>
@@ -564,12 +592,11 @@
           <div class="admin-bar">
             <input class="admin-search" id="admin-search" type="search" placeholder="Быстрый поиск по вашим позициям...">
             <div class="admin-bar__actions">
-              <button class="btn btn-outline btn-sm" id="admin-export-json" type="button">Скачать базу</button>
+              <button class="btn btn-outline btn-sm" id="admin-export-json" type="button">Скачать копию</button>
               <label class="btn btn-outline btn-sm file-btn-label">
-                <span>Загрузить базу</span>
+                <span>Загрузить копию</span>
                 <input id="admin-import-json" type="file" accept=".json,application/json" hidden>
               </label>
-              <button class="btn btn-outline btn-sm" id="admin-reset-default" type="button">Сбросить тест</button>
             </div>
           </div>
 
@@ -589,7 +616,7 @@
           </div>
         </div>
 
-        <!-- Tab 2: Add New Perfume Form (with real file upload + live preview!) -->
+        <!-- Tab 2: Add New Perfume Form (with auto-compressed photo upload + live preview!) -->
         <div class="admin-pane" id="admin-pane-add" hidden>
           <form class="admin-add-form" id="admin-add-form">
             <div class="form-grid-2">
@@ -668,7 +695,7 @@
                 <input type="checkbox" id="add-topset">
                 <span>Отметить как участник набора «ТОПЫ»</span>
               </label>
-              <button class="btn btn-dark" type="submit">Опубликовать в каталог</button>
+              <button class="btn btn-dark" type="submit">Добавить в список</button>
             </div>
           </form>
         </div>
@@ -678,6 +705,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261225"></script>
 </body>
 </html>
