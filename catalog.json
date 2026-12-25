@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T17:35:00.000Z",
+  "updatedAt": "2026-12-25T17:34:27.464Z",
   "perfumes": [
     {
       "id": "widian-london",
@@ -9,7 +9,7 @@
       "gender": "unisex",
       "genderLabel": "Унисекс, ниша",
       "family": "Кожаный, ягодно-дымный",
-      "pricePerMl": 520,
+      "pricePerMl": 525,
       "inStock": true,
       "inTopSet": false,
       "img": "./assets/perfumes/widian_london.jpg",
