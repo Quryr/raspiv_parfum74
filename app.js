@@ -13,7 +13,7 @@ const DRAFT_STORAGE_KEY = "raspiv_parfum74_draft_v2";
 const PUB_CACHE_KEY = "raspiv_parfum74_published_cache_v2";
 const TOKEN_STORAGE_KEY = "raspiv_parfum74_pub_token_v1";
 const BAG_STORAGE_KEY = "raspiv_parfum74_bag_v1";
-const MAX_CHAT_URL = "https://max.ru/";
+const MAX_CHAT_URL = "https://max.ru/join/kdFbqHTPnaHiX6KK42KOe2RB7PcD3ypzt2ZHvY85f2E";
 const DOLYAMI_MIN = 2000;
 
 const DEFAULT_PERFUMES = [
