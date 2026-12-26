@@ -13,6 +13,7 @@ const DRAFT_STORAGE_KEY = "raspiv_parfum74_draft_v2";
 const PUB_CACHE_KEY = "raspiv_parfum74_published_cache_v2";
 const TOKEN_STORAGE_KEY = "raspiv_parfum74_pub_token_v1";
 const BAG_STORAGE_KEY = "raspiv_parfum74_bag_v1";
+const MAX_CHAT_URL = "https://max.ru/";
 const DOLYAMI_MIN = 2000;
 
 const DEFAULT_PERFUMES = [
@@ -683,7 +684,7 @@ const dolyamiMeterFill = document.getElementById("dolyami-meter-fill");
 const bagDeliveryEl = document.getElementById("bag-delivery");
 const bagDolyamiEl = document.getElementById("bag-dolyami");
 const bagCopyVk = document.getElementById("bag-copy-vk");
-const bagWaLink = document.getElementById("bag-wa-link");
+const bagMaxLink = document.getElementById("bag-max-link");
 const bagNote = document.getElementById("bag-note");
 
 const modalEl = document.getElementById("fragrance-modal");
@@ -1601,7 +1602,7 @@ function renderBag() {
   if (!items.length) {
     bagItemsEl.innerHTML = `<p class="bag-empty">Заказ пока пуст. Выберите любой аромат в каталоге или набор «ТОПЫ».</p>`;
     bagTotalEl.textContent = "0\u00A0₽";
-    bagWaLink.href = "https://wa.me/79000869665?text=" + encodeURIComponent(buildOrderBrief());
+    if (bagMaxLink) bagMaxLink.href = MAX_CHAT_URL;
     return;
   }
 
@@ -1623,7 +1624,7 @@ function renderBag() {
   }).join("");
 
   bagTotalEl.textContent = sum > 0 ? `${fmtRub(sum)}${hasAsk ? " +" : ""}` : "По запросу";
-  bagWaLink.href = "https://wa.me/79000869665?text=" + encodeURIComponent(buildOrderBrief());
+  if (bagMaxLink) bagMaxLink.href = MAX_CHAT_URL;
 }
 
 function openBag() {
@@ -1660,12 +1661,21 @@ bagDolyamiEl.addEventListener("change", renderBag);
 bagCopyVk.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(buildOrderBrief());
-    bagNote.textContent = "Заказ скопирован — нажмите «Открыть диалог ВК» и вставьте сообщение.";
-    showToast("Заказ скопирован для ВК");
+    bagNote.textContent = "Заказ скопирован — вставьте сообщение в диалог ВКонтакте или в MAX (+7 952 521-71-46).";
+    showToast("Заказ скопирован");
   } catch {
-    bagNote.textContent = "Не удалось скопировать автоматически — воспользуйтесь кнопкой WhatsApp.";
+    bagNote.textContent = "Не удалось скопировать автоматически — напишите нам в ВК или в MAX (+7 952 521-71-46).";
   }
 });
+
+if (bagMaxLink) {
+  bagMaxLink.addEventListener("click", () => {
+    try {
+      navigator.clipboard?.writeText(buildOrderBrief());
+    } catch {}
+    showToast("Заказ скопирован — отправьте в MAX (+7 952 521-71-46)");
+  });
+}
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
