@@ -8,13 +8,13 @@
   <meta name="description" content="Оригинальная нишевая и люксовая парфюмерия на распив от 3 мл в Челябинске. Работаем с 2018 года, более 146 ароматов в наличии, оплата Долями от 2 000 ₽. Пр. Ленина, 19.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Raspiv Parfum 74 — Нишевый парфюм на распив в Челябинске">
-  <meta property="og:description" content="Оригинальные ароматы от 3 мл, набор ТОПЫ из 5 хитов, шоурум на пр. Ленина, 19 и оплата Долями от 2 000 ₽.">
+  <meta property="og:description" content="Оригинальные ароматы от 3 мл, более 146 позиций в наличии, шоурум на пр. Ленина, 19 и оплата Долями от 2 000 ₽.">
   <meta property="og:image" content="./assets/editorial/hero_campaign.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e1b18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f1ea' font-family='Georgia,serif' font-size='26' letter-spacing='1'%3ER74%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261226">
+  <link rel="stylesheet" href="./styles.css?v=20261227">
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -24,7 +24,7 @@
       <nav class="main-nav" aria-label="Разделы сайта">
         <a href="#catalog">Каталог</a>
         <a href="#volumes">Форматы мл</a>
-        <a href="#discovery-set">Набор ТОПЫ</a>
+        <a href="#discovery-set" id="nav-set-link" hidden>Набор ТОПЫ</a>
         <a href="#showroom">Шоурум</a>
       </nav>
 
@@ -54,32 +54,32 @@
 
       <div class="container hero-content">
         <div class="hero-text">
-          <p class="mono-kicker mono-kicker--light" data-enter>ЧЕЛЯБИНСК · ПР. ЛЕНИНА, 19 · С 2018 ГОДА</p>
-          <h1 class="hero-title" data-enter>Нишевый парфюм на распив в&nbsp;Челябинске</h1>
-          <p class="hero-lead" data-enter>
+          <p class="mono-kicker mono-kicker--light" data-enter data-cms="heroKicker">ЧЕЛЯБИНСК · ПР. ЛЕНИНА, 19 · С 2018 ГОДА</p>
+          <h1 class="hero-title" data-enter data-cms="heroTitle">Нишевый парфюм на распив в&nbsp;Челябинске</h1>
+          <p class="hero-lead" data-enter data-cms="heroLead">
             Оригинальные ароматы от 3&nbsp;мл, чтобы спокойно примерить композицию на коже перед покупкой флакона.
           </p>
           <div class="hero-actions" data-enter>
             <a class="btn btn-light" href="#catalog">Открыть каталог</a>
-            <a class="btn btn-ghost-light" href="#discovery-set">Набор из 5 хитов</a>
+            <a class="btn btn-ghost-light" id="hero-secondary-btn" href="#showroom">Шоурум и доставка</a>
           </div>
         </div>
 
         <div class="hero-bar" data-enter>
           <div class="hero-fact">
             <span class="hero-fact__idx">01</span>
-            <strong>Только оригиналы</strong>
-            <span>Более 146 ароматов в наличии и на предраспиве</span>
+            <strong data-cms="fact1Title">Только оригиналы</strong>
+            <span data-cms="fact1Text">Более 146 ароматов в наличии и на предраспиве</span>
           </div>
           <div class="hero-fact">
             <span class="hero-fact__idx">02</span>
-            <strong>Отливанты 3, 5 и 10&nbsp;мл</strong>
-            <span>Стеклянный атомайзер включён, сеты от 2&nbsp;мл</span>
+            <strong data-cms="fact2Title">Отливанты 3, 5 и 10&nbsp;мл</strong>
+            <span data-cms="fact2Text">Стеклянный атомайзер включён, удобные форматы на пробу</span>
           </div>
           <div class="hero-fact">
             <span class="hero-fact__idx">03</span>
-            <strong>Оплата Долями от 2&nbsp;000&nbsp;₽</strong>
-            <span>На распивы, предраспивы и целые флаконы</span>
+            <strong data-cms="fact3Title">Оплата Долями от 2&nbsp;000&nbsp;₽</strong>
+            <span data-cms="fact3Text">На распивы, предраспивы и целые флаконы</span>
           </div>
         </div>
       </div>
@@ -125,9 +125,9 @@
         <div class="section-head reveal">
           <div>
             <p class="mono-kicker">КОЛЛЕКЦИЯ · АКТУАЛЬНОЕ НАЛИЧИЕ</p>
-            <h2>Ароматы в наличии</h2>
+            <h2 data-cms="catalogTitle">Ароматы в наличии</h2>
           </div>
-          <p>
+          <p data-cms="catalogLead">
             Ищите по бренду, названию или ноте. Переключайте объём на карточке или сразу для всего каталога — стоимость пересчитается мгновенно.
           </p>
         </div>
@@ -154,7 +154,7 @@
             <button class="filter-tab" type="button" data-filter="unisex">Унисекс</button>
             <button class="filter-tab" type="button" data-filter="women">Женские</button>
             <button class="filter-tab" type="button" data-filter="men">Мужские</button>
-            <button class="filter-tab" type="button" data-filter="topset">Из набора ТОПЫ</button>
+            <button class="filter-tab" type="button" data-filter="topset" id="filter-topset-btn" hidden>Из набора ТОПЫ</button>
           </div>
         </div>
 
@@ -255,9 +255,9 @@
     </section>
 
     <!-- ================================================================
-         SCREEN 4: EDITORIAL DISCOVERY SET ("НАБОР ТОПЫ")
+         SCREEN 4: EDITORIAL DISCOVERY SET ("НАБОР ТОПЫ") — HIDDEN BY DEFAULT
          ================================================================ -->
-    <section class="section set-section" id="discovery-set" aria-label="Набор с ТОПами из 5 ароматов">
+    <section class="section set-section" id="discovery-set" aria-label="Набор с ТОПами из 5 ароматов" hidden>
       <div class="container set-grid">
         <div class="set-photo-frame reveal">
           <img
@@ -357,41 +357,41 @@
 
         <div class="showroom-info reveal">
           <p class="mono-kicker">ШОУРУМ · ДОСТАВКА ПО РОССИИ</p>
-          <h2>Познакомиться с ароматами вживую</h2>
-          <p class="showroom-address">Челябинск, проспект Ленина, 19, офис 5, 1 этаж</p>
-          <p class="showroom-note">
+          <h2 data-cms="showroomTitle">Познакомиться с ароматами вживую</h2>
+          <p class="showroom-address" data-cms="showroomAddress">Челябинск, проспект Ленина, 19, офис 5, 1 этаж</p>
+          <p class="showroom-note" data-cms="showroomNote">
             Вход со стороны проспекта Ленина, ориентир — вывеска «Тур Сервис». Можно спокойно протестировать ароматы на блоттерах и коже перед покупкой.
           </p>
 
           <dl class="hours-dl">
             <div>
-              <dt>Вторник — пятница</dt>
-              <dd>12:30 – 19:00</dd>
+              <dt data-cms="hours1Label">Вторник — пятница</dt>
+              <dd data-cms="hours1Value">12:30 – 19:00</dd>
             </div>
             <div>
-              <dt>Суббота — воскресенье</dt>
-              <dd>12:00 – 17:00</dd>
+              <dt data-cms="hours2Label">Суббота — воскресенье</dt>
+              <dd data-cms="hours2Value">12:00 – 17:00</dd>
             </div>
             <div>
-              <dt>Понедельник</dt>
-              <dd>Выходной</dd>
+              <dt data-cms="hours3Label">Понедельник</dt>
+              <dd data-cms="hours3Value">Выходной</dd>
             </div>
           </dl>
 
           <div class="delivery-block">
             <div>
-              <strong>Оплата Долями от 2&nbsp;000&nbsp;₽</strong>
-              <p>Действует на полноразмерные флаконы, распивы и предраспивы. Напишите «Оплачу Долями» — пришлём ссылку.</p>
+              <strong data-cms="paymentTitle">Оплата Долями от 2&nbsp;000&nbsp;₽</strong>
+              <p data-cms="paymentText">Действует на полноразмерные флаконы, распивы и предраспивы. Напишите «Оплачу Долями» — пришлём ссылку.</p>
             </div>
             <div>
-              <strong>Доставка по Челябинску и России</strong>
-              <p>Самовывоз из офиса, Яндекс Доставка по городу, отправка по России через СДЭК, 5Post, Ozon и Wildberries.</p>
+              <strong data-cms="deliveryTitle">Доставка по Челябинску и России</strong>
+              <p data-cms="deliveryText">Самовывоз из офиса, Яндекс Доставка по городу, отправка по России через СДЭК, 5Post, Ozon и Wildberries.</p>
             </div>
           </div>
 
           <div class="showroom-actions">
-            <a class="btn btn-dark" href="https://vk.me/raspiv_parfum74" target="_blank" rel="noopener">Написать ВКонтакте</a>
-            <a class="btn btn-outline" href="https://t.me/+zQjS1oLevptmY2Ri" target="_blank" rel="noopener">Канал в Telegram</a>
+            <a class="btn btn-dark" id="showroom-vk-link" href="https://vk.me/raspiv_parfum74" target="_blank" rel="noopener">Написать ВКонтакте</a>
+            <a class="btn btn-outline" id="showroom-tg-link" href="https://t.me/+zQjS1oLevptmY2Ri" target="_blank" rel="noopener">Канал в Telegram</a>
           </div>
         </div>
       </div>
@@ -402,22 +402,22 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#hero">Raspiv Parfum 74</a>
-        <p>Оригинальная нишевая и люксовая парфюмерия на распив в Челябинске. Работаем с 2018 года.</p>
+        <p data-cms="footerDesc">Оригинальная нишевая и люксовая парфюмерия на распив в Челябинске. Работаем с 2018 года.</p>
         <p class="footer-legal">Информация на сайте носит ознакомительный характер и не является публичной офертой (ст. 437 ГК РФ). <button class="footer-legal-link" id="privacy-trigger" type="button">Политика конфиденциальности</button></p>
       </div>
 
       <div class="footer-col">
         <strong>Контакты</strong>
-        <a href="tel:+79525217146">+7 (952) 521-71-46, Зарицкая Марина Германовна</a>
-        <a href="https://vk.com/raspiv_parfum74" target="_blank" rel="noopener">vk.com/raspiv_parfum74</a>
-        <a href="https://t.me/+zQjS1oLevptmY2Ri" target="_blank" rel="noopener">Telegram-канал</a>
-        <a href="https://max.ru/join/kdFbqHTPnaHiX6KK42KOe2RB7PcD3ypzt2ZHvY85f2E" target="_blank" rel="noopener">Написать в MAX</a>
+        <a id="footer-phone-link" href="tel:+79525217146">+7 (952) 521-71-46, Зарицкая Марина Германовна</a>
+        <a id="footer-vk-link" href="https://vk.com/raspiv_parfum74" target="_blank" rel="noopener">vk.com/raspiv_parfum74</a>
+        <a id="footer-tg-link" href="https://t.me/+zQjS1oLevptmY2Ri" target="_blank" rel="noopener">Telegram-канал</a>
+        <a id="footer-max-link" href="https://max.ru/join/kdFbqHTPnaHiX6KK42KOe2RB7PcD3ypzt2ZHvY85f2E" target="_blank" rel="noopener">Написать в MAX</a>
       </div>
 
       <div class="footer-col">
         <strong>Шоурум</strong>
-        <span>Челябинск, пр. Ленина, 19, офис 5</span>
-        <span>Вт–Пт 12:30–19:00, Сб–Вс 12:00–17:00</span>
+        <span id="footer-address">Челябинск, проспект Ленина, 19, офис 5, 1 этаж</span>
+        <span id="footer-hours">Вт–Пт 12:30 – 19:00, Сб–Вс 12:00 – 17:00</span>
       </div>
     </div>
   </footer>
@@ -510,7 +510,7 @@
         <div class="bag-drawer__actions">
           <button class="btn btn-dark" id="bag-copy-vk" type="button">Скопировать заказ</button>
           <div class="bag-drawer__split">
-            <a class="btn btn-outline btn-sm" href="https://vk.me/raspiv_parfum74" target="_blank" rel="noopener">Открыть диалог ВК</a>
+            <a class="btn btn-outline btn-sm" id="bag-vk-link" href="https://vk.me/raspiv_parfum74" target="_blank" rel="noopener">Открыть диалог ВК</a>
             <a class="btn btn-outline btn-sm" id="bag-max-link" href="https://max.ru/join/kdFbqHTPnaHiX6KK42KOe2RB7PcD3ypzt2ZHvY85f2E" target="_blank" rel="noopener">Написать в MAX</a>
           </div>
         </div>
@@ -585,7 +585,8 @@
 
         <div class="admin-tabs" role="tablist">
           <button class="admin-tab is-active" type="button" data-admin-tab="list">Все ароматы (<span id="admin-total-count">13</span>)</button>
-          <button class="admin-tab" type="button" data-admin-tab="add">+ Добавить новый аромат</button>
+          <button class="admin-tab" type="button" data-admin-tab="add" id="admin-tab-add-btn">+ Добавить аромат</button>
+          <button class="admin-tab" type="button" data-admin-tab="texts">Тексты и контакты</button>
         </div>
 
         <!-- Tab 1: Live Price / Stock / Delete List -->
@@ -617,9 +618,14 @@
           </div>
         </div>
 
-        <!-- Tab 2: Add New Perfume Form (with auto-compressed photo upload + live preview!) -->
+        <!-- Tab 2: Add / Edit Perfume Form (with auto-compressed photo upload + live preview!) -->
         <div class="admin-pane" id="admin-pane-add" hidden>
           <form class="admin-add-form" id="admin-add-form">
+            <input type="hidden" id="add-edit-id" value="">
+            <div class="admin-edit-banner" id="admin-edit-banner" hidden>
+              <span>Редактирование аромата: <strong id="admin-edit-label"></strong></span>
+              <button class="btn btn-outline btn-sm" id="add-cancel-edit" type="button">Отменить</button>
+            </div>
             <div class="form-grid-2">
               <label class="field-group">
                 <span>Бренд *</span>
@@ -692,13 +698,196 @@
             </div>
 
             <div class="admin-form-foot">
-              <label class="check-row">
+              <label class="check-row" id="add-topset-wrap" hidden>
                 <input type="checkbox" id="add-topset">
                 <span>Отметить как участник набора «ТОПЫ»</span>
               </label>
-              <button class="btn btn-dark" type="submit">Добавить в список</button>
+              <button class="btn btn-dark" id="add-submit-btn" type="submit">Добавить в список</button>
             </div>
           </form>
+        </div>
+
+        <!-- Tab 3: Edit Site Texts, Blocks & Contacts -->
+        <div class="admin-pane" id="admin-pane-texts" hidden>
+          <div class="admin-texts-form" id="admin-texts-form">
+            <fieldset class="admin-fieldset">
+              <legend>Блоки на сайте</legend>
+              <label class="check-row">
+                <input type="checkbox" data-site-bool="showDiscoverySet">
+                <span>Показывать блок «Набор ТОПЫ» на сайте (сейчас скрыт)</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+              <legend>Первый экран (обложка)</legend>
+              <label class="field-group">
+                <span>Верхняя строка (город, адрес, год)</span>
+                <input type="text" data-site-field="heroKicker">
+              </label>
+              <label class="field-group">
+                <span>Главный заголовок</span>
+                <input type="text" data-site-field="heroTitle">
+              </label>
+              <label class="field-group">
+                <span>Подзаголовок</span>
+                <textarea rows="2" data-site-field="heroLead"></textarea>
+              </label>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Преимущество 01 — заголовок</span>
+                  <input type="text" data-site-field="fact1Title">
+                </label>
+                <label class="field-group">
+                  <span>Преимущество 01 — подпись</span>
+                  <input type="text" data-site-field="fact1Text">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Преимущество 02 — заголовок</span>
+                  <input type="text" data-site-field="fact2Title">
+                </label>
+                <label class="field-group">
+                  <span>Преимущество 02 — подпись</span>
+                  <input type="text" data-site-field="fact2Text">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Преимущество 03 — заголовок</span>
+                  <input type="text" data-site-field="fact3Title">
+                </label>
+                <label class="field-group">
+                  <span>Преимущество 03 — подпись</span>
+                  <input type="text" data-site-field="fact3Text">
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+              <legend>Каталог ароматов</legend>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Заголовок каталога</span>
+                  <input type="text" data-site-field="catalogTitle">
+                </label>
+                <label class="field-group">
+                  <span>Приписка про шоурум</span>
+                  <input type="text" data-site-field="catalogShowroomNote" placeholder="в шоуруме более 146 позиций">
+                </label>
+              </div>
+              <label class="field-group">
+                <span>Пояснение над каталогом</span>
+                <textarea rows="2" data-site-field="catalogLead"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+              <legend>Шоурум, график и доставка</legend>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Заголовок блока шоурума</span>
+                  <input type="text" data-site-field="showroomTitle">
+                </label>
+                <label class="field-group">
+                  <span>Адрес</span>
+                  <input type="text" data-site-field="showroomAddress">
+                </label>
+              </div>
+              <label class="field-group">
+                <span>Как найти / ориентир</span>
+                <textarea rows="2" data-site-field="showroomNote"></textarea>
+              </label>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>График (строка 1 — дни)</span>
+                  <input type="text" data-site-field="hours1Label">
+                </label>
+                <label class="field-group">
+                  <span>График (строка 1 — время)</span>
+                  <input type="text" data-site-field="hours1Value">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>График (строка 2 — дни)</span>
+                  <input type="text" data-site-field="hours2Label">
+                </label>
+                <label class="field-group">
+                  <span>График (строка 2 — время)</span>
+                  <input type="text" data-site-field="hours2Value">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>График (строка 3 — дни)</span>
+                  <input type="text" data-site-field="hours3Label">
+                </label>
+                <label class="field-group">
+                  <span>График (строка 3 — время)</span>
+                  <input type="text" data-site-field="hours3Value">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Оплата — заголовок</span>
+                  <input type="text" data-site-field="paymentTitle">
+                </label>
+                <label class="field-group">
+                  <span>Доставка — заголовок</span>
+                  <input type="text" data-site-field="deliveryTitle">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Оплата — описание</span>
+                  <textarea rows="2" data-site-field="paymentText"></textarea>
+                </label>
+                <label class="field-group">
+                  <span>Доставка — описание</span>
+                  <textarea rows="2" data-site-field="deliveryText"></textarea>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+              <legend>Контакты и ссылки</legend>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Телефон</span>
+                  <input type="text" data-site-field="contactPhone">
+                </label>
+                <label class="field-group">
+                  <span>Подпись рядом с телефоном (ФИО)</span>
+                  <input type="text" data-site-field="contactName">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Ссылка на диалог ВК (vk.me/...)</span>
+                  <input type="url" data-site-field="vkLink">
+                </label>
+                <label class="field-group">
+                  <span>Ссылка на группу ВК (vk.com/...)</span>
+                  <input type="url" data-site-field="vkGroupLink">
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field-group">
+                  <span>Ссылка на Telegram</span>
+                  <input type="url" data-site-field="tgLink">
+                </label>
+                <label class="field-group">
+                  <span>Ссылка на MAX</span>
+                  <input type="url" data-site-field="maxLink">
+                </label>
+              </div>
+              <label class="field-group">
+                <span>Текст в подвале сайта</span>
+                <textarea rows="2" data-site-field="footerDesc"></textarea>
+              </label>
+            </fieldset>
+          </div>
         </div>
       </div>
     </div>
@@ -706,6 +895,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=20261226b"></script>
+  <script type="module" src="./app.js?v=20261227"></script>
 </body>
 </html>

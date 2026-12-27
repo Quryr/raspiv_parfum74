@@ -122,14 +122,14 @@ const DEFAULT_PERFUMES = [
     brand: "Louis Vuitton",
     name: "Imagination",
     gender: "unisex",
-    genderLabel: "Унисекс, из набора ТОПЫ",
+    genderLabel: "Унисекс, ниша",
     family: "Цитрусово-амбровый, чистота",
     pricePerMl: null,
     inStock: true,
-    inTopSet: true,
+    inTopSet: false,
     img: "./assets/perfumes/lv_imagination.jpg",
     notesShort: "Цитрон, калабрийский бергамот, чёрный чай, имбирь, амброксан",
-    desc: "Свежий универсальный цитрусово-амбровый аромат чистоты на каждый день. Лидер продаж студии, доступен отдельно и в наборе «ТОПЫ».",
+    desc: "Свежий универсальный цитрусово-амбровый аромат чистоты на каждый день. Один из главных бестселлеров студии.",
     pyramid: {
       top: "Цитрон, калабрийский бергамот, сицилийский апельсин",
       heart: "Тунисский нероли, нигерийский имбирь, цейлонская корица",
@@ -142,11 +142,11 @@ const DEFAULT_PERFUMES = [
     brand: "Marc-Antoine Barrois",
     name: "Tilia",
     gender: "women",
-    genderLabel: "Женский, из набора ТОПЫ",
+    genderLabel: "Женский, ниша",
     family: "Цветочный, липово-медовый",
     pricePerMl: null,
     inStock: true,
-    inTopSet: true,
+    inTopSet: false,
     img: "./assets/perfumes/mab_tilia.jpg",
     notesShort: "Липовый цвет, жасмин самбак, медовый дрок, гелиотроп, ветивер",
     desc: "Цветочный липово-медовый аромат с мягким пудрово-цветочным шлейфом. Создаёт ухоженный и запоминающийся образ.",
@@ -162,14 +162,14 @@ const DEFAULT_PERFUMES = [
     brand: "Chloé Atelier des Fleurs",
     name: "Cedrus",
     gender: "unisex",
-    genderLabel: "Унисекс, из набора ТОПЫ",
+    genderLabel: "Унисекс, ниша",
     family: "Древесный, Old Money",
     pricePerMl: null,
     inStock: true,
-    inTopSet: true,
+    inTopSet: false,
     img: "./assets/perfumes/chloe_cedrus.jpg",
     notesShort: "Кедр, кардамон, сандал, ветивер, дубовый мох",
-    desc: "Древесный хрустальный аромат в стиле Old Money. Спокойная современная база на каждый день — входит в набор «ТОПЫ».",
+    desc: "Древесный хрустальный аромат в стиле Old Money. Спокойная современная база на каждый день.",
     pyramid: {
       top: "Пряный кардамон, свежие древесные ноты",
       heart: "Кедр, тонкий дымный аккорд",
@@ -330,7 +330,47 @@ function loadDraftState() {
   return null;
 }
 
-function saveDraftState(list, dirty) {
+const DEFAULT_SITE_CONTENT = {
+  showDiscoverySet: false,
+  heroKicker: "ЧЕЛЯБИНСК · ПР. ЛЕНИНА, 19 · С 2018 ГОДА",
+  heroTitle: "Нишевый парфюм на распив в Челябинске",
+  heroLead: "Оригинальные ароматы от 3 мл, чтобы спокойно примерить композицию на коже перед покупкой флакона.",
+  fact1Title: "Только оригиналы",
+  fact1Text: "Более 146 ароматов в наличии и на предраспиве",
+  fact2Title: "Отливанты 3, 5 и 10 мл",
+  fact2Text: "Стеклянный атомайзер включён, удобные форматы на пробу",
+  fact3Title: "Оплата Долями от 2 000 ₽",
+  fact3Text: "На распивы, предраспивы и целые флаконы",
+  catalogTitle: "Ароматы в наличии",
+  catalogLead: "Ищите по бренду, названию или ноте. Переключайте объём на карточке или сразу для всего каталога — стоимость пересчитается мгновенно.",
+  catalogShowroomNote: "в шоуруме более 146 позиций",
+  showroomTitle: "Познакомиться с ароматами вживую",
+  showroomAddress: "Челябинск, проспект Ленина, 19, офис 5, 1 этаж",
+  showroomNote: "Вход со стороны проспекта Ленина, ориентир — вывеска «Тур Сервис». Можно спокойно протестировать ароматы на блоттерах и коже перед покупкой.",
+  hours1Label: "Вторник — пятница",
+  hours1Value: "12:30 – 19:00",
+  hours2Label: "Суббота — воскресенье",
+  hours2Value: "12:00 – 17:00",
+  hours3Label: "Понедельник",
+  hours3Value: "Выходной",
+  paymentTitle: "Оплата Долями от 2 000 ₽",
+  paymentText: "Действует на полноразмерные флаконы, распивы и предраспивы. Напишите «Оплачу Долями» — пришлём ссылку.",
+  deliveryTitle: "Доставка по Челябинску и России",
+  deliveryText: "Самовывоз из офиса, Яндекс Доставка по городу, отправка по России через СДЭК, 5Post, Ozon и Wildberries.",
+  contactPhone: "+7 (952) 521-71-46",
+  contactName: "Зарицкая Марина Германовна",
+  vkLink: "https://vk.me/raspiv_parfum74",
+  vkGroupLink: "https://vk.com/raspiv_parfum74",
+  tgLink: "https://t.me/+zQjS1oLevptmY2Ri",
+  maxLink: MAX_CHAT_URL,
+  footerDesc: "Оригинальная нишевая и люксовая парфюмерия на распив в Челябинске. Работаем с 2018 года."
+};
+
+function mergeSiteContent(raw) {
+  return { ...DEFAULT_SITE_CONTENT, ...(raw && typeof raw === "object" ? raw : {}) };
+}
+
+function saveDraftState(list, content, dirty) {
   try {
     if (!dirty) {
       window.localStorage.removeItem(DRAFT_STORAGE_KEY);
@@ -338,7 +378,7 @@ function saveDraftState(list, dirty) {
     }
     window.localStorage.setItem(
       DRAFT_STORAGE_KEY,
-      JSON.stringify({ dirty: true, updatedAt: new Date().toISOString(), perfumes: list })
+      JSON.stringify({ dirty: true, updatedAt: new Date().toISOString(), perfumes: list, siteContent: content })
     );
   } catch {}
 }
@@ -360,9 +400,9 @@ function loadPublishedCache() {
   }
 }
 
-function savePublishedCache(updatedAt, list) {
+function savePublishedCache(updatedAt, list, content) {
   try {
-    window.localStorage.setItem(PUB_CACHE_KEY, JSON.stringify({ updatedAt, perfumes: list }));
+    window.localStorage.setItem(PUB_CACHE_KEY, JSON.stringify({ updatedAt, perfumes: list, siteContent: content }));
   } catch {}
 }
 
@@ -379,27 +419,40 @@ try {
 let hasUnsavedChanges = false;
 let lastPublishedAt = null;
 let serverPerfumesSnapshot = structuredClone(DEFAULT_PERFUMES);
+let serverSiteContentSnapshot = mergeSiteContent(null);
 
-function loadInitialPerfumes() {
+function loadInitialState() {
   const draft = loadDraftState();
   if (draft) {
     hasUnsavedChanges = true;
-    return draft.perfumes;
+    return {
+      perfumes: draft.perfumes,
+      siteContent: mergeSiteContent(draft.siteContent)
+    };
   }
   const pubCache = loadPublishedCache();
   if (pubCache) {
     lastPublishedAt = pubCache.updatedAt;
     serverPerfumesSnapshot = structuredClone(pubCache.perfumes);
-    return structuredClone(pubCache.perfumes);
+    serverSiteContentSnapshot = mergeSiteContent(pubCache.siteContent);
+    return {
+      perfumes: structuredClone(pubCache.perfumes),
+      siteContent: mergeSiteContent(pubCache.siteContent)
+    };
   }
-  return structuredClone(DEFAULT_PERFUMES);
+  return {
+    perfumes: structuredClone(DEFAULT_PERFUMES),
+    siteContent: mergeSiteContent(null)
+  };
 }
 
-let perfumes = loadInitialPerfumes();
+const initialState = loadInitialState();
+let perfumes = initialState.perfumes;
+let siteContent = initialState.siteContent;
 
 function markCatalogDirty() {
   hasUnsavedChanges = true;
-  saveDraftState(perfumes, true);
+  saveDraftState(perfumes, siteContent, true);
   updatePublishBarUi();
 }
 
@@ -448,7 +501,11 @@ async function fetchCatalogFromGitHubApi(rawToken) {
     if (!meta?.content) return null;
     const parsed = JSON.parse(base64ToUtf8(meta.content));
     if (parsed && Array.isArray(parsed.perfumes)) {
-      return { perfumes: parsed.perfumes, updatedAt: parsed.updatedAt || null };
+      return {
+        perfumes: parsed.perfumes,
+        siteContent: mergeSiteContent(parsed.siteContent),
+        updatedAt: parsed.updatedAt || null
+      };
     }
   } catch {}
   return null;
@@ -488,11 +545,12 @@ async function uploadPhotoToGitHub(token, repoPath, dataUrl) {
   return { ok: true, publicPath: `./${repoPath}` };
 }
 
-async function publishCatalogToGitHub(rawToken, list, onProgress) {
+async function publishCatalogToGitHub(rawToken, list, contentObj, onProgress) {
   const token = (rawToken || "").trim();
   if (!token) return { ok: false, error: "Нет активного ключа доступа" };
 
   const cleanList = structuredClone(list);
+  const cleanContent = mergeSiteContent(contentObj);
   const headers = {
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json",
@@ -512,12 +570,13 @@ async function publishCatalogToGitHub(rawToken, list, onProgress) {
       }
     }
 
-    if (onProgress) onProgress("Сохранение каталога на сервер...");
+    if (onProgress) onProgress("Сохранение каталога и текстов на сервер...");
     const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CATALOG_FILE}`;
     const updatedAt = new Date().toISOString();
     const payload = {
-      version: 1,
+      version: 2,
       updatedAt,
+      siteContent: cleanContent,
       perfumes: cleanList
     };
     const encoded = utf8ToBase64(JSON.stringify(payload, null, 2));
@@ -533,7 +592,7 @@ async function publishCatalogToGitHub(rawToken, list, onProgress) {
         method: "PUT",
         headers,
         body: JSON.stringify({
-          message: `Обновление каталога через Кабинет (${new Date().toLocaleString("ru-RU")})`,
+          message: `Обновление сайта через Кабинет (${new Date().toLocaleString("ru-RU")})`,
           content: encoded,
           ...(sha ? { sha } : {})
         })
@@ -543,7 +602,7 @@ async function publishCatalogToGitHub(rawToken, list, onProgress) {
         const err = await putRes.json().catch(() => ({}));
         return { ok: false, error: err?.message || `Ошибка публикации (${putRes.status})` };
       }
-      return { ok: true, updatedAt, perfumes: cleanList };
+      return { ok: true, updatedAt, perfumes: cleanList, siteContent: cleanContent };
     }
     return { ok: false, error: "Конфликт версий при сохранении, попробуйте ещё раз" };
   } catch {
@@ -570,15 +629,21 @@ async function initRemoteCatalog() {
     }
 
     serverPerfumesSnapshot = structuredClone(remote.perfumes);
+    serverSiteContentSnapshot = mergeSiteContent(remote.siteContent);
     lastPublishedAt = remote.updatedAt || null;
 
     if (!hasUnsavedChanges) {
       perfumes = structuredClone(remote.perfumes);
+      siteContent = mergeSiteContent(remote.siteContent);
       perfumes.forEach((p) => {
         if (!selectedVols.has(p.id)) selectedVols.set(p.id, globalMl);
       });
+      applySiteContent();
       renderCatalog();
-      if (adminUnlocked) renderAdminList();
+      if (adminUnlocked) {
+        renderAdminList();
+        renderAdminTextsForm();
+      }
     }
   } catch {}
 }
@@ -721,17 +786,87 @@ const adminPublishBtn = document.getElementById("admin-publish-btn");
 const adminDiscardBtn = document.getElementById("admin-discard-btn");
 const adminPubFeedback = document.getElementById("admin-pub-feedback");
 const adminTabBtns = Array.from(document.querySelectorAll("[data-admin-tab]"));
+const adminTabAddBtn = document.getElementById("admin-tab-add-btn");
 const adminPaneList = document.getElementById("admin-pane-list");
 const adminPaneAdd = document.getElementById("admin-pane-add");
+const adminPaneTexts = document.getElementById("admin-pane-texts");
+const adminTextsForm = document.getElementById("admin-texts-form");
 const adminTotalCount = document.getElementById("admin-total-count");
 const adminSearch = document.getElementById("admin-search");
 const adminListBody = document.getElementById("admin-list-body");
 const adminExportBtn = document.getElementById("admin-export-json");
 const adminImportInput = document.getElementById("admin-import-json");
 const adminAddForm = document.getElementById("admin-add-form");
+const addEditIdInput = document.getElementById("add-edit-id");
+const adminEditBanner = document.getElementById("admin-edit-banner");
+const adminEditLabel = document.getElementById("admin-edit-label");
+const addCancelEditBtn = document.getElementById("add-cancel-edit");
+const addSubmitBtn = document.getElementById("add-submit-btn");
+const addTopsetWrap = document.getElementById("add-topset-wrap");
 const addPhotoFile = document.getElementById("add-photo-file");
 const addPhotoUrl = document.getElementById("add-photo-url");
 const addPhotoPreview = document.getElementById("add-photo-preview");
+
+const navSetLink = document.getElementById("nav-set-link");
+const heroSecondaryBtn = document.getElementById("hero-secondary-btn");
+const filterTopsetBtn = document.getElementById("filter-topset-btn");
+const discoverySetSection = document.getElementById("discovery-set");
+const showroomVkLink = document.getElementById("showroom-vk-link");
+const showroomTgLink = document.getElementById("showroom-tg-link");
+const footerPhoneLink = document.getElementById("footer-phone-link");
+const footerVkLink = document.getElementById("footer-vk-link");
+const footerTgLink = document.getElementById("footer-tg-link");
+const footerMaxLink = document.getElementById("footer-max-link");
+const footerAddressEl = document.getElementById("footer-address");
+const footerHoursEl = document.getElementById("footer-hours");
+const bagVkLink = document.getElementById("bag-vk-link");
+
+function applySiteContent() {
+  const c = mergeSiteContent(siteContent);
+  document.querySelectorAll("[data-cms]").forEach((el) => {
+    const key = el.getAttribute("data-cms");
+    if (key && typeof c[key] === "string") {
+      el.textContent = c[key];
+    }
+  });
+
+  const showSet = Boolean(c.showDiscoverySet);
+  if (discoverySetSection) discoverySetSection.hidden = !showSet;
+  if (navSetLink) navSetLink.hidden = !showSet;
+  if (filterTopsetBtn) filterTopsetBtn.hidden = !showSet;
+  if (addTopsetWrap) addTopsetWrap.hidden = !showSet;
+  if (heroSecondaryBtn) {
+    heroSecondaryBtn.href = showSet ? "#discovery-set" : "#showroom";
+    heroSecondaryBtn.textContent = showSet ? "Набор из 5 хитов" : "Шоурум и доставка";
+  }
+  if (!showSet && activeFilter === "topset") {
+    activeFilter = "all";
+    filterBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.filter === "all"));
+  }
+
+  const digits = String(c.contactPhone || "").replace(/[^\d+]/g, "");
+  if (footerPhoneLink) {
+    footerPhoneLink.href = digits ? `tel:${digits}` : "#showroom";
+    footerPhoneLink.textContent = c.contactName ? `${c.contactPhone}, ${c.contactName}` : c.contactPhone;
+  }
+  if (showroomVkLink && c.vkLink) showroomVkLink.href = c.vkLink;
+  if (bagVkLink && c.vkLink) bagVkLink.href = c.vkLink;
+  if (footerVkLink && c.vkGroupLink) {
+    footerVkLink.href = c.vkGroupLink;
+    footerVkLink.textContent = c.vkGroupLink.replace(/^https?:\/\//i, "");
+  }
+  if (showroomTgLink && c.tgLink) showroomTgLink.href = c.tgLink;
+  if (footerTgLink && c.tgLink) footerTgLink.href = c.tgLink;
+  if (footerMaxLink && c.maxLink) footerMaxLink.href = c.maxLink;
+  if (bagMaxLink && c.maxLink) bagMaxLink.href = c.maxLink;
+  if (footerAddressEl) footerAddressEl.textContent = c.showroomAddress;
+  if (footerHoursEl) {
+    footerHoursEl.textContent = `${c.hours1Label}: ${c.hours1Value} · ${c.hours2Label}: ${c.hours2Value}`;
+  }
+  if (bagNote) {
+    bagNote.textContent = `Скопируйте список и отправьте в сообщения ВКонтакте или в MAX (${c.contactPhone}).`;
+  }
+}
 
 let activePubToken = loadSavedToken();
 let authBusy = false;
@@ -825,9 +960,12 @@ function renderCatalog() {
   gridEl.innerHTML = "";
   emptyEl.hidden = list.length > 0;
 
+  const showroomNote = (siteContent.catalogShowroomNote || "").trim();
   statusEl.textContent =
     list.length === perfumes.length
-      ? `Показано ${list.length} ароматов (в шоуруме более 146 позиций)`
+      ? showroomNote
+        ? `Показано ${list.length} ароматов (${showroomNote})`
+        : `Показано ${list.length} ароматов`
       : `Найдено ${list.length} из ${perfumes.length} ароматов`;
 
   list.forEach((p) => {
@@ -845,7 +983,7 @@ function renderCatalog() {
       <div class="product-body">
         <div class="product-meta-row">
           <span class="product-brand">${p.brand}</span>
-          ${p.inTopSet ? `<span class="product-tag">ТОПЫ</span>` : ""}
+          ${siteContent.showDiscoverySet && p.inTopSet ? `<span class="product-tag">ТОПЫ</span>` : ""}
         </div>
         <button class="product-name" type="button" data-open="${p.id}">${p.name}</button>
         <p class="product-notes">${p.notesShort}</p>
@@ -1108,13 +1246,17 @@ async function syncAdminFromGitHub() {
   const fresh = await fetchCatalogFromGitHubApi(activePubToken);
   if (fresh && Array.isArray(fresh.perfumes)) {
     serverPerfumesSnapshot = structuredClone(fresh.perfumes);
+    serverSiteContentSnapshot = mergeSiteContent(fresh.siteContent);
     perfumes = structuredClone(fresh.perfumes);
+    siteContent = mergeSiteContent(fresh.siteContent);
     lastPublishedAt = fresh.updatedAt || lastPublishedAt;
     perfumes.forEach((p) => {
       if (!selectedVols.has(p.id)) selectedVols.set(p.id, globalMl);
     });
+    applySiteContent();
     renderCatalog();
     renderAdminList();
+    renderAdminTextsForm();
     updatePublishBarUi();
   }
 }
@@ -1126,6 +1268,7 @@ async function enterAdminWorkspace() {
   adminWorkspace.hidden = false;
   if (adminLogoutBtn) adminLogoutBtn.hidden = false;
   renderAdminList();
+  renderAdminTextsForm();
   updatePublishBarUi();
   await syncAdminFromGitHub();
 }
@@ -1268,22 +1411,26 @@ if (adminPublishBtn) {
     updatePublishBarUi();
     setPubFeedback("Подготовка публикации...", "");
 
-    const res = await publishCatalogToGitHub(activePubToken, perfumes, (stepMsg) => {
+    const res = await publishCatalogToGitHub(activePubToken, perfumes, siteContent, (stepMsg) => {
       setPubFeedback(stepMsg, "");
     });
 
     publishBusy = false;
     if (res.ok) {
       perfumes = structuredClone(res.perfumes);
+      siteContent = mergeSiteContent(res.siteContent);
       serverPerfumesSnapshot = structuredClone(res.perfumes);
+      serverSiteContentSnapshot = mergeSiteContent(res.siteContent);
       lastPublishedAt = res.updatedAt;
       hasUnsavedChanges = false;
-      saveDraftState(perfumes, false);
-      savePublishedCache(res.updatedAt, perfumes);
+      saveDraftState(perfumes, siteContent, false);
+      savePublishedCache(res.updatedAt, perfumes, siteContent);
+      applySiteContent();
       renderAdminList();
+      renderAdminTextsForm();
       renderCatalog();
       updatePublishBarUi();
-      setPubFeedback("Опубликовано! Все клиенты увидят обновлённый каталог через 30–60 секунд.", "ok");
+      setPubFeedback("Опубликовано! Все клиенты увидят обновлённый сайт через 30–60 секунд.", "ok");
       showToast("Изменения опубликованы на сайт");
     } else {
       updatePublishBarUi();
@@ -1296,10 +1443,14 @@ if (adminDiscardBtn) {
   adminDiscardBtn.addEventListener("click", async () => {
     if (!window.confirm("Отменить неопубликованные правки и вернуть текущую версию сайта?")) return;
     hasUnsavedChanges = false;
-    saveDraftState(perfumes, false);
+    saveDraftState(perfumes, siteContent, false);
     perfumes = structuredClone(serverPerfumesSnapshot);
+    siteContent = mergeSiteContent(serverSiteContentSnapshot);
     perfumes.forEach((p) => selectedVols.set(p.id, globalMl));
+    resetAddEditForm();
+    applySiteContent();
     renderAdminList();
+    renderAdminTextsForm();
     renderCatalog();
     updatePublishBarUi();
     setPubFeedback("", "");
@@ -1312,11 +1463,101 @@ function switchAdminTab(tabName) {
   adminTabBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.adminTab === tabName));
   adminPaneList.hidden = tabName !== "list";
   adminPaneAdd.hidden = tabName !== "add";
+  if (adminPaneTexts) adminPaneTexts.hidden = tabName !== "texts";
+  if (tabName === "texts") renderAdminTextsForm();
 }
 
 adminTabBtns.forEach((btn) => {
-  btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
+  btn.addEventListener("click", () => {
+    if (btn.dataset.adminTab === "add" && !addEditIdInput?.value) {
+      resetAddEditForm();
+    }
+    switchAdminTab(btn.dataset.adminTab);
+  });
 });
+
+function renderAdminTextsForm() {
+  if (!adminTextsForm) return;
+  const c = mergeSiteContent(siteContent);
+  adminTextsForm.querySelectorAll("[data-site-field]").forEach((el) => {
+    const key = el.getAttribute("data-site-field");
+    if (key) el.value = c[key] ?? "";
+  });
+  adminTextsForm.querySelectorAll("[data-site-bool]").forEach((el) => {
+    const key = el.getAttribute("data-site-bool");
+    if (key) el.checked = Boolean(c[key]);
+  });
+}
+
+if (adminTextsForm) {
+  adminTextsForm.addEventListener("input", (e) => {
+    const field = e.target.closest("[data-site-field]");
+    if (!field) return;
+    const key = field.getAttribute("data-site-field");
+    if (!key) return;
+    siteContent[key] = field.value;
+    applySiteContent();
+    renderCatalog();
+    markCatalogDirty();
+  });
+
+  adminTextsForm.addEventListener("change", (e) => {
+    const cb = e.target.closest("[data-site-bool]");
+    if (!cb) return;
+    const key = cb.getAttribute("data-site-bool");
+    if (!key) return;
+    siteContent[key] = cb.checked;
+    applySiteContent();
+    renderCatalog();
+    markCatalogDirty();
+  });
+}
+
+function resetAddEditForm() {
+  if (addEditIdInput) addEditIdInput.value = "";
+  if (adminEditBanner) adminEditBanner.hidden = true;
+  if (adminEditLabel) adminEditLabel.textContent = "";
+  if (addSubmitBtn) addSubmitBtn.textContent = "Добавить в список";
+  if (adminTabAddBtn) adminTabAddBtn.textContent = "+ Добавить аромат";
+  adminAddForm.reset();
+  pendingUploadedPhotoDataUrl = "";
+  addPhotoPreview.src = "./assets/editorial/decant_set.jpg";
+}
+
+function openEditPerfume(id) {
+  const p = perfumes.find((it) => it.id === id);
+  if (!p) return;
+  if (addEditIdInput) addEditIdInput.value = p.id;
+  if (adminEditBanner) adminEditBanner.hidden = false;
+  if (adminEditLabel) adminEditLabel.textContent = `${p.brand} ${p.name}`;
+  if (addSubmitBtn) addSubmitBtn.textContent = "Сохранить изменения";
+  if (adminTabAddBtn) adminTabAddBtn.textContent = "Редактирование";
+
+  document.getElementById("add-brand").value = p.brand || "";
+  document.getElementById("add-name").value = p.name || "";
+  document.getElementById("add-gender").value = p.gender || "unisex";
+  document.getElementById("add-price").value = p.pricePerMl ?? "";
+  document.getElementById("add-family").value = p.family || "";
+  document.getElementById("add-notes").value = p.notesShort || "";
+  document.getElementById("add-top").value = p.pyramid?.top || "";
+  document.getElementById("add-heart").value = p.pyramid?.heart === "—" ? "" : (p.pyramid?.heart || "");
+  document.getElementById("add-base").value = p.pyramid?.base === "—" ? "" : (p.pyramid?.base || "");
+  document.getElementById("add-desc").value = p.desc || "";
+  document.getElementById("add-topset").checked = Boolean(p.inTopSet);
+  addPhotoFile.value = "";
+  pendingUploadedPhotoDataUrl = "";
+  addPhotoUrl.value = p.img && /^https?:\/\//i.test(p.img) ? p.img : "";
+  addPhotoPreview.src = p.img || "./assets/editorial/decant_set.jpg";
+
+  switchAdminTab("add");
+}
+
+if (addCancelEditBtn) {
+  addCancelEditBtn.addEventListener("click", () => {
+    resetAddEditForm();
+    switchAdminTab("list");
+  });
+}
 
 function renderAdminList() {
   adminTotalCount.textContent = String(perfumes.length);
@@ -1341,7 +1582,10 @@ function renderAdminList() {
           </label>
         </td>
         <td>
-          <button class="row-del-btn" type="button" data-admin-del="${p.id}">Удалить</button>
+          <div class="row-actions">
+            <button class="row-edit-btn" type="button" data-admin-edit="${p.id}">Изменить</button>
+            <button class="row-del-btn" type="button" data-admin-del="${p.id}">Удалить</button>
+          </div>
         </td>
       </tr>
     `;
@@ -1383,6 +1627,11 @@ adminListBody.addEventListener("change", (e) => {
 });
 
 adminListBody.addEventListener("click", (e) => {
+  const edit = e.target.closest("[data-admin-edit]");
+  if (edit) {
+    openEditPerfume(edit.dataset.adminEdit);
+    return;
+  }
   const del = e.target.closest("[data-admin-del]");
   if (!del) return;
   const id = del.dataset.adminDel;
@@ -1480,6 +1729,9 @@ addPhotoUrl.addEventListener("input", () => {
 
 adminAddForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const editId = (addEditIdInput?.value || "").trim();
+  const existing = editId ? perfumes.find((it) => it.id === editId) : null;
+
   const brand = document.getElementById("add-brand").value.trim();
   const name = document.getElementById("add-name").value.trim();
   const gender = document.getElementById("add-gender").value;
@@ -1492,7 +1744,7 @@ adminAddForm.addEventListener("submit", async (e) => {
   const desc = document.getElementById("add-desc").value.trim() || `Оригинальный аромат ${brand} ${name} в формате распива от 3 мл.`;
   const inTopSet = document.getElementById("add-topset").checked;
 
-  let imgSrc = "./assets/editorial/decant_set.jpg";
+  let imgSrc = existing?.img || "./assets/editorial/decant_set.jpg";
   if (pendingUploadedPhotoDataUrl) {
     imgSrc = pendingUploadedPhotoDataUrl;
   } else if (addPhotoFile.files && addPhotoFile.files[0]) {
@@ -1503,15 +1755,15 @@ adminAddForm.addEventListener("submit", async (e) => {
   }
 
   const genderLabels = { unisex: "Унисекс, ниша", women: "Женский, ниша", men: "Мужской, ниша" };
-  const newItem = {
-    id: `custom-${Date.now()}`,
+  const itemData = {
+    id: existing ? existing.id : `custom-${Date.now()}`,
     brand,
     name,
     gender,
     genderLabel: genderLabels[gender] || "Унисекс, ниша",
     family,
     pricePerMl: priceRaw > 0 ? Math.round(priceRaw) : null,
-    inStock: true,
+    inStock: existing ? existing.inStock : true,
     inTopSet,
     img: imgSrc,
     notesShort,
@@ -1520,16 +1772,19 @@ adminAddForm.addEventListener("submit", async (e) => {
     tags: `${brand} ${name} ${family} ${notesShort}`.toLowerCase()
   };
 
-  perfumes.unshift(newItem);
-  selectedVols.set(newItem.id, globalMl);
+  if (existing) {
+    Object.assign(existing, itemData);
+  } else {
+    perfumes.unshift(itemData);
+    selectedVols.set(itemData.id, globalMl);
+  }
+
   markCatalogDirty();
-  adminAddForm.reset();
-  pendingUploadedPhotoDataUrl = "";
-  addPhotoPreview.src = "./assets/editorial/decant_set.jpg";
+  resetAddEditForm();
   renderAdminList();
   renderCatalog();
   switchAdminTab("list");
-  showToast(`Добавлен: ${brand} ${name}. Нажмите «Опубликовать для всех»`);
+  showToast(existing ? `Обновлён: ${brand} ${name}. Нажмите «Опубликовать для всех»` : `Добавлен: ${brand} ${name}. Нажмите «Опубликовать для всех»`);
 });
 
 /* 7. Persistent Order Bag Drawer + Live Долями Progress Meter */
@@ -1600,9 +1855,9 @@ function renderBag() {
   }
 
   if (!items.length) {
-    bagItemsEl.innerHTML = `<p class="bag-empty">Заказ пока пуст. Выберите любой аромат в каталоге или набор «ТОПЫ».</p>`;
+    bagItemsEl.innerHTML = `<p class="bag-empty">Заказ пока пуст. Выберите любой аромат в каталоге.</p>`;
     bagTotalEl.textContent = "0\u00A0₽";
-    if (bagMaxLink) bagMaxLink.href = MAX_CHAT_URL;
+    if (bagMaxLink) bagMaxLink.href = siteContent.maxLink || MAX_CHAT_URL;
     return;
   }
 
@@ -1624,7 +1879,7 @@ function renderBag() {
   }).join("");
 
   bagTotalEl.textContent = sum > 0 ? `${fmtRub(sum)}${hasAsk ? " +" : ""}` : "По запросу";
-  if (bagMaxLink) bagMaxLink.href = MAX_CHAT_URL;
+  if (bagMaxLink) bagMaxLink.href = siteContent.maxLink || MAX_CHAT_URL;
 }
 
 function openBag() {
@@ -1686,6 +1941,7 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
+applySiteContent();
 renderCatalog();
 renderBag();
 initRemoteCatalog();
